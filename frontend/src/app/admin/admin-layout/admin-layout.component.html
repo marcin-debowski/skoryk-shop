@@ -1,0 +1,29 @@
+<aside class="sidebar">
+  <div class="sidebar__brand">
+    <span class="sidebar__logo">SKORYK</span>
+    <span class="sidebar__subtitle">Panel administracyjny</span>
+  </div>
+  <nav class="sidebar__nav" aria-label="Panel administracyjny">
+    @for (item of navigation; track item.link) {
+      <a
+        [routerLink]="item.link"
+        routerLinkActive="sidebar__link--active"
+        [routerLinkActiveOptions]="{ exact: item.exact }"
+        class="sidebar__link"
+      >
+        {{ item.label }}
+      </a>
+    }
+  </nav>
+</aside>
+
+<div class="content">
+  <header class="topbar">
+    <a href="/" class="topbar__link">Zobacz sklep ↗</a>
+    <span class="topbar__user">{{ auth.admin()?.email }}</span>
+    <button type="button" class="topbar__logout" (click)="logout()">Wyloguj się</button>
+  </header>
+  <main class="main">
+    <router-outlet />
+  </main>
+</div>

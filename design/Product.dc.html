@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Karta produktu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAFAF9}
+a{color:#1C1917;text-decoration:none}a:hover{color:#C2410C}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; background: #FAFAF9; color: #1C1917; font-family: Inter, system-ui, sans-serif; font-size: 15px;">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E7E5E4;">
+<div style="max-width: 1280px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px;">
+<a href="Main.dc.html" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.04em;">SKORYK</a>
+<form style="flex: 1 1 320px; display: flex;" role="search">
+<label for="q" style="position: absolute; left: -9999px;">Szukaj produktów</label>
+<input id="q" type="search" placeholder="Czego szukasz?" style="flex: 1; min-width: 0; height: 44px; padding: 0 16px; border: 1px solid #D6D3D1; border-right: 0; border-radius: 10px 0 0 10px; font: inherit; background: #FAFAF9;">
+<a href="Category.dc.html" style="height: 46px; padding: 0 20px; display: flex; align-items: center; border-radius: 0 10px 10px 0; background: #1C1917; color: #FFFFFF; font-weight: 600;">Szukaj</a>
+</form>
+<nav style="display: flex; gap: 8px; align-items: center;">
+<a href="Login.dc.html" style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 10px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Konto</a>
+<a href="Cart.dc.html" style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 10px; background: #FFEDD5;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11h11L21 7H6.2"></path><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle></svg>Koszyk <span style="background: #C2410C; color: #FFFFFF; border-radius: 999px; font-size: 12px; font-weight: 600; padding: 2px 8px;">2</span></a>
+</nav>
+</div>
+<nav aria-label="Kategorie" style="max-width: 1280px; margin: 0 auto; padding: 0 24px 14px; display: flex; flex-wrap: wrap; gap: 24px; font-weight: 500;">
+<a href="Category.dc.html">Dom i kuchnia</a><a href="Category.dc.html">Elektronika</a><a href="Category.dc.html">Odzież</a><a href="Category.dc.html">Zdrowie i uroda</a><a href="Category.dc.html">Sport</a><a href="Category.dc.html">Zabawki</a>
+</nav>
+</header>
+
+<main style="max-width: 1280px; margin: 0 auto; padding: 24px 24px 64px; display: flex; flex-direction: column; gap: 40px;">
+<nav aria-label="Ścieżka" style="font-size: 14px; color: #57534E; display: flex; gap: 8px; flex-wrap: wrap;"><a href="Main.dc.html" style="color: #57534E;">Strona główna</a><span>/</span><a href="Category.dc.html" style="color: #57534E;">Dom i kuchnia</a><span>/</span><a href="Category.dc.html" style="color: #57534E;">Kubki i filiżanki</a><span>/</span><span style="color: #1C1917; font-weight: 500;">Kubek ceramiczny 350 ml</span></nav>
+
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start;">
+
+<section aria-label="Galeria" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px;">
+<div style="aspect-ratio: 1 / 1; border-radius: 20px; border: 1px solid #E7E5E4; background: repeating-linear-gradient(135deg,#EFECE8 0 16px,#E9E5E0 16px 32px); display: flex; align-items: center; justify-content: center; color: #57534E;">Zdjęcie główne</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px;">
+<button type="button" aria-label="Zdjęcie 1" style="aspect-ratio: 1 / 1; border-radius: 12px; border: 2px solid #C2410C; background: #E9E5E0;"></button>
+<button type="button" aria-label="Zdjęcie 2" style="aspect-ratio: 1 / 1; border-radius: 12px; border: 1px solid #E7E5E4; background: #EFECE8;"></button>
+<button type="button" aria-label="Zdjęcie 3" style="aspect-ratio: 1 / 1; border-radius: 12px; border: 1px solid #E7E5E4; background: #EFECE8;"></button>
+<button type="button" aria-label="Zdjęcie 4" style="aspect-ratio: 1 / 1; border-radius: 12px; border: 1px solid #E7E5E4; background: #EFECE8;"></button>
+<button type="button" aria-label="Zdjęcie 5" style="aspect-ratio: 1 / 1; border-radius: 12px; border: 1px solid #E7E5E4; background: #EFECE8;"></button>
+</div>
+</section>
+
+<section style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 22px;">
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<span style="font-size: 13px; color: #57534E;">SKU: KUB-350</span>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 38px; line-height: 1.1;">Kubek ceramiczny 350 ml</h1>
+</div>
+<div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700;">49,00 zł</span>
+<span style="font-size: 14px; color: #57534E;">brutto, zawiera 23% VAT</span>
+</div>
+
+<sc-if value="{{inStock}}" hint-placeholder-val="{{true}}">
+<span style="display: inline-flex; align-items: center; gap: 8px; color: #15803D; font-weight: 600;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>W magazynie – wysyłka w [CZAS WYSYŁKI]</span>
+</sc-if>
+<sc-if value="{{outOfStock}}" hint-placeholder-val="{{false}}">
+<span style="display: inline-flex; align-items: center; gap: 8px; color: #B91C1C; font-weight: 600;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12h8"></path></svg>Brak w magazynie</span>
+</sc-if>
+
+<p style="margin: 0; line-height: 1.6; color: #57534E;">[Krótki opis produktu – 2–3 zdania o najważniejszych cechach.]</p>
+
+<sc-if value="{{inStock}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; gap: 12px; flex-wrap: wrap;">
+<div style="display: flex; align-items: center; border: 1px solid #D6D3D1; border-radius: 10px; background: #FFFFFF;">
+<button type="button" aria-label="Zmniejsz ilość" style="width: 48px; height: 52px; border: 0; background: none; font-size: 20px;">−</button>
+<label for="qty" style="position: absolute; left: -9999px;">Ilość</label>
+<input id="qty" value="1" inputmode="numeric" style="width: 44px; text-align: center; border: 0; font: inherit; font-weight: 600;">
+<button type="button" aria-label="Zwiększ ilość" style="width: 48px; height: 52px; border: 0; background: none; font-size: 20px;">+</button>
+</div>
+<a href="Cart.dc.html" style="flex: 1 1 220px; height: 54px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #C2410C; color: #FFFFFF; font-weight: 600; font-size: 16px;">Dodaj do koszyka</a>
+</div>
+</sc-if>
+<sc-if value="{{outOfStock}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; gap: 12px; flex-wrap: wrap;">
+<div style="display: flex; align-items: center; border: 1px solid #E7E5E4; border-radius: 10px; background: #F5F5F4; color: #78716C;">
+<button type="button" disabled aria-label="Zmniejsz ilość" style="width: 48px; height: 52px; border: 0; background: none; font-size: 20px; color: #A8A29E;">−</button>
+<label for="qty2" style="position: absolute; left: -9999px;">Ilość</label>
+<input id="qty2" value="1" disabled style="width: 44px; text-align: center; border: 0; background: transparent; font: inherit; font-weight: 600; color: #78716C;">
+<button type="button" disabled aria-label="Zwiększ ilość" style="width: 48px; height: 52px; border: 0; background: none; font-size: 20px; color: #A8A29E;">+</button>
+</div>
+<button type="button" disabled style="flex: 1 1 220px; height: 54px; border: 0; border-radius: 10px; background: #E7E5E4; color: #57534E; font: inherit; font-weight: 600; font-size: 16px;">Dodaj do koszyka</button>
+</div>
+</sc-if>
+
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E7E5E4;">
+<strong style="font-size: 14px; color: #57534E;">Dostawa Pocztą Polską</strong>
+<div style="display: flex; gap: 14px; align-items: flex-start;">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="1.8" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7"></path><circle cx="7" cy="18" r="1.6"></circle><circle cx="17" cy="18" r="1.6"></circle></svg>
+<div><strong style="display: block;">Kurier Poczty Polskiej</strong><span style="font-size: 14px; color: #57534E;">[CENA] zł</span></div>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-start;">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+<div><strong style="display: block;">Odbiór w punkcie</strong><span style="font-size: 14px; color: #57534E;">[CENA] zł · placówki, automaty, punkty partnerskie</span></div>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-start;">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="1.8" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="1.5"></rect><path d="M4 11h16M12 7v13"></path></svg>
+<div><strong style="display: block;">Paczka pocztowa</strong><span style="font-size: 14px; color: #57534E;">[CENA] zł</span></div>
+</div>
+</div>
+</section>
+</div>
+
+<section style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 16px;">
+<div role="tablist" style="display: flex; gap: 16px; padding: 0 24px; border-bottom: 1px solid #E7E5E4; flex-wrap: wrap;">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="height: 56px; padding: 0 4px; border: 0; border-bottom: 3px solid {{t.line}}; background: none; font: inherit; font-weight: {{t.weight}}; color: {{t.color}};">{{t.label}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{tabOpis}}" hint-placeholder-val="{{true}}">
+<div role="tabpanel" style="padding: 28px 24px; line-height: 1.7; color: #44403C; max-width: 760px;">
+<p style="margin: 0 0 12px;">[Pełny opis produktu: materiał, zastosowanie, sposób pielęgnacji.]</p>
+<p style="margin: 0;">[Drugi akapit opisu.]</p>
+</div>
+</sc-if>
+
+<sc-if value="{{tabGpsr}}" hint-placeholder-val="{{false}}">
+<div role="tabpanel" style="padding: 28px 24px; display: flex; flex-direction: column; gap: 18px; max-width: 760px;">
+<div><span style="display: block; font-size: 13px; color: #57534E; margin-bottom: 4px;">Producent</span><strong>[NAZWA PRODUCENTA]</strong></div>
+<div><span style="display: block; font-size: 13px; color: #57534E; margin-bottom: 4px;">Adres producenta</span><span>[ADRES PRODUCENTA]</span></div>
+<div><span style="display: block; font-size: 13px; color: #57534E; margin-bottom: 4px;">Informacje o bezpieczeństwie</span><p style="margin: 0; line-height: 1.7; color: #44403C;">[Ostrzeżenia, instrukcje bezpiecznego użytkowania, oznaczenia.]</p></div>
+</div>
+</sc-if>
+
+<sc-if value="{{tabDostawa}}" hint-placeholder-val="{{false}}">
+<div role="tabpanel" style="padding: 28px 24px; line-height: 1.7; color: #44403C; max-width: 760px;">
+<p style="margin: 0 0 12px;">Wysyłamy Pocztą Polską w ciągu [CZAS WYSYŁKI]. Masz 14 dni na odstąpienie od umowy bez podania przyczyny.</p>
+<a href="StaticPage.dc.html" style="color: #C2410C; font-weight: 600;">Zwroty i reklamacje →</a>
+</div>
+</sc-if>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px;">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px;">Może Ci się spodobać</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px;">
+<sc-for list="{{related}}" as="p" hint-placeholder-count="4">
+<a href="Product.dc.html" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 16px; overflow: hidden;">
+<div style="aspect-ratio: 4 / 3; background: repeating-linear-gradient(135deg,#EFECE8 0 12px,#E9E5E0 12px 24px);"></div>
+<div style="padding: 14px 16px; display: flex; justify-content: space-between; gap: 12px;"><span style="font-weight: 600;">{{p.name}}</span><span style="font-weight: 700; white-space: nowrap;">{{p.price}}</span></div>
+</a>
+</sc-for>
+</div>
+</section>
+</main>
+
+<footer style="background: #1C1917; color: #D6D3D1;">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; font-size: 14px;">
+<div style="display: flex; flex-direction: column; gap: 10px;"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; color: #FFFFFF;">SKORYK</span><span>[Dane firmy, NIP, adres]</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px;"><strong style="color: #FFFFFF;">Zakupy</strong><a href="StaticPage.dc.html" style="color: #D6D3D1;">Dostawa i płatności</a><a href="StaticPage.dc.html" style="color: #D6D3D1;">Zwroty i reklamacje</a><a href="Tracking.dc.html" style="color: #D6D3D1;">Śledzenie przesyłki</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px;"><strong style="color: #FFFFFF;">Informacje</strong><a href="StaticPage.dc.html" style="color: #D6D3D1;">Regulamin</a><a href="StaticPage.dc.html" style="color: #D6D3D1;">Polityka prywatności</a><a href="StaticPage.dc.html" style="color: #D6D3D1;">Kontakt</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px;"><strong style="color: #FFFFFF;">Konto</strong><a href="Login.dc.html" style="color: #D6D3D1;">Logowanie</a><a href="AccountOrders.dc.html" style="color: #D6D3D1;">Moje zamówienia</a></div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dostepnosc":{"editor":"enum","options":["w-magazynie","brak"],"default":"w-magazynie"},"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'opis' }; }
+  renderVals() {
+    const inStock = (this.props.dostepnosc ?? 'w-magazynie') === 'w-magazynie';
+    const tab = this.state.tab;
+    const defs = [['opis', 'Opis'], ['gpsr', 'Informacje o produkcie'], ['dostawa', 'Dostawa i zwroty']];
+    return {
+      inStock,
+      outOfStock: !inStock,
+      tabOpis: tab === 'opis',
+      tabGpsr: tab === 'gpsr',
+      tabDostawa: tab === 'dostawa',
+      tabs: defs.map(([id, label]) => ({
+        label,
+        selected: tab === id ? 'true' : 'false',
+        line: tab === id ? '#C2410C' : 'transparent',
+        weight: tab === id ? '600' : '400',
+        color: tab === id ? '#1C1917' : '#57534E',
+        pick: () => this.setState({ tab: id })
+      })),
+      related: [
+        { name: 'Spodek ceramiczny', price: '19,00 zł' },
+        { name: 'Zestaw 2 kubków 350 ml', price: '89,00 zł' },
+        { name: 'Podkładki korkowe (4 szt.)', price: '24,00 zł' },
+        { name: 'Kubek z pokrywką 350 ml', price: '59,00 zł' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

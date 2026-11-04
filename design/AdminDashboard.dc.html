@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Admin – dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F5F4}
+a{color:#1C1917;text-decoration:none}a:hover{color:#C2410C}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; display: flex; flex-wrap: wrap; background: #F5F5F4; color: #1C1917; font-family: Inter, system-ui, sans-serif; font-size: 14px;">
+
+<aside style="flex: 1 1 240px; max-width: 260px; min-width: 220px; background: #1C1917; color: #E7E5E4; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box;">
+<div style="padding: 0 10px; display: flex; flex-direction: column; gap: 2px;"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; color: #FFFFFF; letter-spacing: 0.04em;">SKORYK</span><span style="font-size: 12px; color: #A8A29E;">Panel administracyjny</span></div>
+<nav style="display: flex; flex-direction: column; gap: 2px;">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+<a href="{{n.href}}" style="display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 12px; border-radius: 8px; color: {{n.color}}; background: {{n.bg}}; font-weight: 500;">{{n.label}}<sc-if value="{{n.badge}}" hint-placeholder-val="{{false}}"><span aria-label="{{n.badgeLabel}}" style="background: #FFFFFF; color: #9A3412; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px;">{{n.badge}}</span></sc-if></a>
+</sc-for>
+</nav>
+</aside>
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column;">
+<header style="background: #FFFFFF; border-bottom: 1px solid #E7E5E4; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+<label style="flex: 0 1 420px; display: flex;"><span style="position: absolute; left: -9999px;">Szukaj w panelu</span><input type="search" placeholder="Szukaj zamówienia, produktu, klienta…" style="flex: 1; min-width: 0; height: 42px; padding: 0 14px; border: 1px solid #D6D3D1; border-radius: 10px; font: inherit; background: #FAFAF9;"></label>
+<div style="display: flex; align-items: center; gap: 12px;"><a href="Main.dc.html" style="font-weight: 500;">Zobacz sklep ↗</a><span style="width: 36px; height: 36px; border-radius: 999px; background: #E7E5E4; display: flex; align-items: center; justify-content: center; font-weight: 600;">MD</span></div>
+</header>
+
+<main style="padding: 32px; display: flex; flex-direction: column; gap: 24px; max-width: 1240px; box-sizing: border-box; width: 100%;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px;">Dashboard</h1>
+<span style="font-size: 12px; color: #57534E; padding: 6px 10px; background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 999px;">Dane przykładowe</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+<div style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 8px;">
+<span style="color: #57534E;">{{k.label}}</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700;">{{k.value}}</span>
+<span style="font-size: 13px; color: {{k.noteColor}};">{{k.note}}</span>
+</div>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch;">
+<section style="flex: 2 1 480px; min-width: 0; background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; justify-content: space-between; align-items: center;"><h2 style="margin: 0; font-size: 16px;">Sprzedaż – ostatnie 14 dni</h2><span style="color: #57534E;">zł brutto</span></div>
+<div style="height: 220px; display: flex; align-items: flex-end; gap: 8px; border-bottom: 1px solid #E7E5E4;">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="14">
+<div style="flex: 1; height: {{b.h}}; background: {{b.c}}; border-radius: 4px 4px 0 0;"></div>
+</sc-for>
+</div>
+</section>
+<section style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px;">
+<h2 style="margin: 0; font-size: 16px;">Niskie stany magazynowe</h2>
+<sc-for list="{{low}}" as="l" hint-placeholder-count="4">
+<div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #F5F5F4;"><a href="AdminProductForm.dc.html">{{l.name}}</a><strong style="color: #B45309; white-space: nowrap;">{{l.qty}}</strong></div>
+</sc-for>
+</section>
+</div>
+
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px;">
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 18px 20px;"><h2 style="margin: 0; font-size: 16px;">Zamówienia do wysłania</h2><a href="AdminOrders.dc.html" style="color: #C2410C; font-weight: 600;">Wszystkie zamówienia →</a></div>
+<div style="overflow-x: auto;">
+<table style="width: 100%; border-collapse: collapse; min-width: 640px;">
+<thead><tr style="background: #FAFAF9; color: #57534E; text-align: left;"><th style="padding: 12px 20px; font-weight: 500;">Nr</th><th style="padding: 12px; font-weight: 500;">Klient</th><th style="padding: 12px; font-weight: 500;">Dostawa</th><th style="padding: 12px; font-weight: 500;">Kwota</th><th style="padding: 12px; font-weight: 500;">Status</th></tr></thead>
+<tbody>
+<sc-for list="{{orders}}" as="o" hint-placeholder-count="4">
+<tr style="border-top: 1px solid #E7E5E4;"><td style="padding: 14px 20px;"><a href="AdminOrder.dc.html" style="font-weight: 600;">{{o.id}}</a></td><td style="padding: 14px 12px;">{{o.client}}</td><td style="padding: 14px 12px;">{{o.ship}}</td><td style="padding: 14px 12px;">{{o.total}}</td><td style="padding: 14px 12px;"><span style="padding: 4px 10px; border-radius: 999px; background: #DCFCE7; color: #166534; font-weight: 600; font-size: 12px;">Opłacone</span></td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const items = [['Dashboard','AdminDashboard.dc.html'],['Zamówienia','AdminOrders.dc.html','12'],['Produkty','AdminProducts.dc.html'],['Kategorie','AdminCategories.dc.html'],['Wysyłka','AdminShipping.dc.html'],['Płatności','AdminPayments.dc.html']];
+    const active = 0;
+    const heights = [40,55,35,70,60,45,80,65,50,90,75,60,85,70];
+    return {
+      nav: items.map((it, i) => ({ label: it[0], href: it[1], badge: it[2] || '', badgeLabel: (it[2] || '') + ' do wysłania', bg: i === active ? '#C2410C' : 'transparent', color: i === active ? '#FFFFFF' : '#E7E5E4' })),
+      kpis: [
+        { label: 'Sprzedaż dziś', value: '3 480 zł', note: '+12% vs wczoraj', noteColor: '#15803D' },
+        { label: 'Zamówienia dziś', value: '27', note: '12 do wysłania', noteColor: '#B45309' },
+        { label: 'Sprzedaż w miesiącu', value: '41 920 zł', note: 'listopad 2026', noteColor: '#57534E' },
+        { label: 'Średnia wartość zamówienia', value: '129 zł', note: 'ostatnie 30 dni', noteColor: '#57534E' }
+      ],
+      bars: heights.map((h, i) => ({ h: h + '%', c: i === heights.length - 1 ? '#C2410C' : '#D6D3D1' })),
+      low: [ { name: 'Kubek emaliowany 350 ml', qty: '3 szt.' }, { name: 'Koszulka basic', qty: '7 szt.' }, { name: 'Bluza bawełniana z kapturem', qty: '4 szt.' }, { name: 'Słuchawki bezprzewodowe', qty: '1 szt.' } ],
+      orders: [
+        { id: '#10482', client: 'Anna Kowalska', ship: 'Kurier Poczty Polskiej', total: '[SUMA] zł' },
+        { id: '#10481', client: 'Piotr Nowak', ship: 'Odbiór w punkcie', total: '89,00 zł' },
+        { id: '#10479', client: 'Katarzyna Wiśniewska', ship: 'Paczka pocztowa', total: '154,00 zł' },
+        { id: '#10478', client: 'Tomasz Zieliński', ship: 'Kurier Poczty Polskiej', total: '412,50 zł' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

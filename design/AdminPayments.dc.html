@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Admin – płatności</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F5F4}
+a{color:#1C1917;text-decoration:none}a:hover{color:#C2410C}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; display: flex; flex-wrap: wrap; background: #F5F5F4; color: #1C1917; font-family: Inter, system-ui, sans-serif; font-size: 14px;">
+
+<aside style="flex: 1 1 240px; max-width: 260px; min-width: 220px; background: #1C1917; color: #E7E5E4; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box;">
+<div style="padding: 0 10px; display: flex; flex-direction: column; gap: 2px;"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; color: #FFFFFF; letter-spacing: 0.04em;">SKORYK</span><span style="font-size: 12px; color: #A8A29E;">Panel administracyjny</span></div>
+<nav style="display: flex; flex-direction: column; gap: 2px;">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+<a href="{{n.href}}" style="display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 12px; border-radius: 8px; color: {{n.color}}; background: {{n.bg}}; font-weight: 500;">{{n.label}}<sc-if value="{{n.badge}}" hint-placeholder-val="{{false}}"><span aria-label="{{n.badgeLabel}}" style="background: #FFFFFF; color: #9A3412; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px;">{{n.badge}}</span></sc-if></a>
+</sc-for>
+</nav>
+</aside>
+
+<div style="flex: 999 1 560px; min-width: 0;">
+<main style="padding: 32px; display: flex; flex-direction: column; gap: 20px; max-width: 1040px; box-sizing: border-box; width: 100%;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+<div><h1 style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 30px;">Ustawienia płatności</h1><span style="color: #57534E;">Bramka płatności: ZEN</span></div>
+<button type="button" style="height: 44px; padding: 0 20px; border: 0; border-radius: 10px; background: #C2410C; color: #FFFFFF; font: inherit; font-weight: 600;">Zapisz zmiany</button>
+</div>
+
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;">
+<div style="display: flex; gap: 14px; align-items: center;">
+<span style="width: 12px; height: 12px; border-radius: 999px; background: {{dot}}; flex: 0 0 auto;"></span>
+<div style="display: flex; flex-direction: column; gap: 2px;"><strong style="font-size: 16px;">{{connLabel}}</strong><span style="color: #57534E;">{{connText}}</span></div>
+</div>
+<button type="button" style="height: 42px; padding: 0 16px; border: 1px solid #1C1917; border-radius: 10px; background: #FFFFFF; font: inherit; font-weight: 600;">Testuj połączenie</button>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px;">
+<h2 style="margin: 0; font-size: 17px;">Tryb pracy</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+<label style="display: flex; gap: 12px; align-items: flex-start; padding: 16px; border: 2px solid #C2410C; border-radius: 12px; background: #FFF7ED;"><input type="radio" name="mode" checked style="width: 18px; height: 18px; margin-top: 2px; accent-color: #C2410C;"><span><strong style="display: block;">Testowy</strong><span style="color: #57534E;">Płatności w środowisku testowym ZEN, bez obciążania kart.</span></span></label>
+<label style="display: flex; gap: 12px; align-items: flex-start; padding: 16px; border: 1px solid #D6D3D1; border-radius: 12px;"><input type="radio" name="mode" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #C2410C;"><span><strong style="display: block;">Produkcyjny</strong><span style="color: #57534E;">Prawdziwe płatności klientów.</span></span></label>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; flex-direction: column; gap: 4px;"><h2 style="margin: 0; font-size: 17px;">Dane połączenia z ZEN</h2><span style="color: #57534E; font-size: 13px;">Osobne dane dla trybu testowego i produkcyjnego. Klucze są przechowywane w zaszyfrowanej konfiguracji serwera.</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 500;">Identyfikator terminala<input placeholder="[IDENTYFIKATOR TERMINALA]" style="height: 44px; padding: 0 12px; border: 1px solid #D6D3D1; border-radius: 10px; font-family: ui-monospace, monospace; font-size: 13px;"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 500;">Klucz API<input type="password" value="••••••••••••••••" autocomplete="off" style="height: 44px; padding: 0 12px; border: 1px solid #D6D3D1; border-radius: 10px; font: inherit;"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 500;">Klucz do weryfikacji IPN<input type="password" value="••••••••••••••••" autocomplete="off" style="height: 44px; padding: 0 12px; border: 1px solid #D6D3D1; border-radius: 10px; font: inherit;"></label>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+<div style="display: flex; flex-direction: column; gap: 6px;"><span style="font-weight: 500;">Adres IPN (do wpisania w panelu ZEN)</span><div style="display: flex; gap: 8px;"><code style="flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; padding: 12px; background: #F5F5F4; border-radius: 10px; font-size: 13px;">https://[DOMENA]/api/payments/zen/ipn</code><button type="button" aria-label="Kopiuj adres IPN" style="height: 44px; padding: 0 12px; border: 1px solid #D6D3D1; border-radius: 10px; background: #FFFFFF; font: inherit;">Kopiuj</button></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px;"><span style="font-weight: 500;">Adres powrotu klienta</span><div style="display: flex; gap: 8px;"><code style="flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; padding: 12px; background: #F5F5F4; border-radius: 10px; font-size: 13px;">https://[DOMENA]/zamowienie/{id}/status</code><button type="button" aria-label="Kopiuj adres powrotu" style="height: 44px; padding: 0 12px; border: 1px solid #D6D3D1; border-radius: 10px; background: #FFFFFF; font: inherit;">Kopiuj</button></div></div>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px;">
+<h2 style="margin: 0; font-size: 17px; padding: 20px 24px;">Ostatnie powiadomienia IPN</h2>
+<div style="overflow-x: auto;">
+<table style="width: 100%; border-collapse: collapse; min-width: 560px;">
+<thead><tr style="background: #FAFAF9; color: #57534E; text-align: left;"><th style="padding: 10px 24px; font-weight: 500;">Czas</th><th style="padding: 10px 12px; font-weight: 500;">Zamówienie</th><th style="padding: 10px 12px; font-weight: 500;">Zdarzenie</th><th style="padding: 10px 24px; font-weight: 500;">Weryfikacja</th></tr></thead>
+<tbody>
+<sc-for list="{{ipn}}" as="e" hint-placeholder-count="3">
+<tr style="border-top: 1px solid #E7E5E4;"><td style="padding: 12px 24px; white-space: nowrap;">{{e.time}}</td><td style="padding: 12px;"><a href="AdminOrder.dc.html" style="font-weight: 600; color: #C2410C;">{{e.order}}</a></td><td style="padding: 12px;">{{e.event}}</td><td style="padding: 12px 24px; color: {{e.color}}; font-weight: 600;">{{e.check}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"polaczenie":{"editor":"enum","options":["polaczono","blad","brak-konfiguracji"],"default":"polaczono"},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const items = [['Dashboard','AdminDashboard.dc.html'],['Zamówienia','AdminOrders.dc.html','12'],['Produkty','AdminProducts.dc.html'],['Kategorie','AdminCategories.dc.html'],['Wysyłka','AdminShipping.dc.html'],['Płatności','AdminPayments.dc.html']];
+    const active = 5;
+    const p = this.props.polaczenie ?? 'polaczono';
+    const conn = {
+      'polaczono': ['Połączono z ZEN (tryb testowy)', 'Ostatni test: 3 lis 2026, 13:58 · ostatni IPN: 11:24', '#16A34A'],
+      'blad': ['Błąd połączenia z ZEN', 'Nieprawidłowy klucz API lub identyfikator terminala. Sprawdź dane i przetestuj ponownie.', '#DC2626'],
+      'brak-konfiguracji': ['Nie skonfigurowano', 'Uzupełnij dane połączenia, aby przyjmować płatności.', '#A8A29E']
+    }[p] || ['Połączono z ZEN (tryb testowy)', '', '#16A34A'];
+    return {
+      nav: items.map((it, i) => ({ label: it[0], href: it[1], badge: it[2] || '', badgeLabel: (it[2] || '') + ' do wysłania', bg: i === active ? '#C2410C' : 'transparent', color: i === active ? '#FFFFFF' : '#E7E5E4' })),
+      connLabel: conn[0], connText: conn[1], dot: conn[2],
+      ipn: [
+        { time: '3 lis, 11:24', order: '#10482', event: 'Płatność potwierdzona', check: 'Podpis poprawny', color: '#166534' },
+        { time: '3 lis, 10:58', order: '#10480', event: 'Płatność oczekująca', check: 'Podpis poprawny', color: '#166534' },
+        { time: '2 lis, 18:12', order: '#10476', event: 'Płatność odrzucona', check: 'Podpis poprawny', color: '#166534' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

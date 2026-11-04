@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Admin – wysyłka</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F5F4}
+a{color:#1C1917;text-decoration:none}a:hover{color:#C2410C}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; display: flex; flex-wrap: wrap; background: #F5F5F4; color: #1C1917; font-family: Inter, system-ui, sans-serif; font-size: 14px;">
+
+<aside style="flex: 1 1 240px; max-width: 260px; min-width: 220px; background: #1C1917; color: #E7E5E4; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box;">
+<div style="padding: 0 10px; display: flex; flex-direction: column; gap: 2px;"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; color: #FFFFFF; letter-spacing: 0.04em;">SKORYK</span><span style="font-size: 12px; color: #A8A29E;">Panel administracyjny</span></div>
+<nav style="display: flex; flex-direction: column; gap: 2px;">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+<a href="{{n.href}}" style="display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 12px; border-radius: 8px; color: {{n.color}}; background: {{n.bg}}; font-weight: 500;">{{n.label}}<sc-if value="{{n.badge}}" hint-placeholder-val="{{false}}"><span aria-label="{{n.badgeLabel}}" style="background: #FFFFFF; color: #9A3412; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px;">{{n.badge}}</span></sc-if></a>
+</sc-for>
+</nav>
+</aside>
+
+<div style="flex: 999 1 560px; min-width: 0;">
+<main style="padding: 32px; display: flex; flex-direction: column; gap: 20px; max-width: 1040px; box-sizing: border-box; width: 100%;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+<div><h1 style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 30px;">Ustawienia wysyłki</h1><span style="color: #57534E;">Wszystkie metody realizuje Poczta Polska</span></div>
+<button type="button" style="height: 44px; padding: 0 20px; border: 0; border-radius: 10px; background: #C2410C; color: #FFFFFF; font: inherit; font-weight: 600;">Zapisz zmiany</button>
+</div>
+
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px;">
+<h2 style="margin: 0; font-size: 17px;">Czas wysyłki</h2>
+<p style="margin: 0; color: #57534E;">Pokazywany na karcie produktu jako „W magazynie – wysyłka w …” oraz na stronie „Dostawa i płatności”.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end;">
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 500;">Wysyłka w ciągu<input value="1" inputmode="numeric" style="width: 120px; height: 44px; padding: 0 12px; border: 1px solid #D6D3D1; border-radius: 10px; font: inherit; font-weight: 400;"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 500;"><span style="position: absolute; left: -9999px;">Jednostka</span><select style="height: 44px; padding: 0 10px; border: 1px solid #D6D3D1; border-radius: 10px; font: inherit; background: #FFFFFF;"><option>dnia roboczego</option><option>dni roboczych</option></select></label>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px;">
+<h2 style="margin: 0; font-size: 17px; padding: 20px 24px;">Metody dostawy</h2>
+<sc-for list="{{methods}}" as="m" hint-placeholder-count="3">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 20px 24px; border-top: 1px solid #E7E5E4;">
+<label style="display: flex; align-items: center; gap: 12px; flex: 1 1 260px;">
+<input type="checkbox" checked="{{m.on}}" style="width: 20px; height: 20px; accent-color: #C2410C; flex: 0 0 auto;">
+<span style="display: flex; flex-direction: column; gap: 2px;"><strong style="font-size: 15px;">{{m.name}}</strong><span style="color: #57534E;">{{m.desc}}</span></span>
+</label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #57534E;">Cena brutto (zł)<input value="[CENA]" style="width: 120px; height: 42px; padding: 0 12px; border: 1px solid #D6D3D1; border-radius: 10px; font: inherit; font-size: 14px; color: #1C1917;"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #57534E;">Maks. waga (kg)<input value="{{m.maxW}}" style="width: 110px; height: 42px; padding: 0 12px; border: 1px solid #D6D3D1; border-radius: 10px; font: inherit; font-size: 14px; color: #1C1917;"></label>
+<span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{m.stBg}}; color: {{m.stFg}};">{{m.state}}</span>
+</div>
+</sc-for>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px;">
+<h2 style="margin: 0; font-size: 17px;">Odbiór w punkcie</h2>
+<label style="display: flex; gap: 10px; align-items: center; min-height: 32px;"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #C2410C;"> Placówki pocztowe</label>
+<label style="display: flex; gap: 10px; align-items: center; min-height: 32px;"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #C2410C;"> Automaty paczkowe</label>
+<label style="display: flex; gap: 10px; align-items: center; min-height: 32px;"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #C2410C;"> Punkty partnerskie</label>
+<span style="font-size: 12px; color: #57534E;">Lista punktów w checkoucie pochodzi z widgetu mapy Poczty Polskiej.</span>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const items = [['Dashboard','AdminDashboard.dc.html'],['Zamówienia','AdminOrders.dc.html','12'],['Produkty','AdminProducts.dc.html'],['Kategorie','AdminCategories.dc.html'],['Wysyłka','AdminShipping.dc.html'],['Płatności','AdminPayments.dc.html']];
+    const active = 4;
+    const list = [
+      ['Kurier Poczty Polskiej', 'Dostawa pod adres klienta', '[MAKS.]', true],
+      ['Odbiór w punkcie', 'Placówka, automat lub punkt partnerski', '[MAKS.]', true],
+      ['Paczka pocztowa', 'Przesyłka pocztowa pod adres klienta', '[MAKS.]', false]
+    ];
+    return {
+      nav: items.map((it, i) => ({ label: it[0], href: it[1], badge: it[2] || '', badgeLabel: (it[2] || '') + ' do wysłania', bg: i === active ? '#C2410C' : 'transparent', color: i === active ? '#FFFFFF' : '#E7E5E4' })),
+      methods: list.map(m => ({ name: m[0], desc: m[1], maxW: m[2], on: m[3], state: m[3] ? 'Dostępna' : 'Wyłączona', stBg: m[3] ? '#DCFCE7' : '#F5F5F4', stFg: m[3] ? '#166534' : '#44403C' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

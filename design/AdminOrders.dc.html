@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Admin – zamówienia</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F5F4}
+a{color:#1C1917;text-decoration:none}a:hover{color:#C2410C}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; display: flex; flex-wrap: wrap; background: #F5F5F4; color: #1C1917; font-family: Inter, system-ui, sans-serif; font-size: 14px;">
+
+<aside style="flex: 1 1 240px; max-width: 260px; min-width: 220px; background: #1C1917; color: #E7E5E4; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box;">
+<div style="padding: 0 10px; display: flex; flex-direction: column; gap: 2px;"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; color: #FFFFFF; letter-spacing: 0.04em;">SKORYK</span><span style="font-size: 12px; color: #A8A29E;">Panel administracyjny</span></div>
+<nav style="display: flex; flex-direction: column; gap: 2px;">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+<a href="{{n.href}}" style="display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 12px; border-radius: 8px; color: {{n.color}}; background: {{n.bg}}; font-weight: 500;">{{n.label}}<sc-if value="{{n.badge}}" hint-placeholder-val="{{false}}"><span aria-label="{{n.badgeLabel}}" style="background: #FFFFFF; color: #9A3412; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px;">{{n.badge}}</span></sc-if></a>
+</sc-for>
+</nav>
+</aside>
+
+<div style="flex: 999 1 560px; min-width: 0;">
+<main style="padding: 32px; display: flex; flex-direction: column; gap: 20px; max-width: 1240px; box-sizing: border-box; width: 100%;">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px;">Zamówienia</h1>
+
+<nav aria-label="Filtr statusu" style="display: flex; gap: 8px; flex-wrap: wrap;">
+<sc-for list="{{quick}}" as="q" hint-placeholder-count="6">
+<a href="AdminOrders.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: {{q.bg}}; color: {{q.fg}}; border: 1px solid {{q.border}}; font-weight: 500;">{{q.label}} <span style="font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: {{q.countBg}};">{{q.count}}</span></a>
+</sc-for>
+</nav>
+
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px; padding: 14px;">
+<label style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #57534E;">Szukaj<input type="search" placeholder="Numer zamówienia, klient lub e-mail…" style="height: 42px; padding: 0 12px; border: 1px solid #D6D3D1; border-radius: 10px; font: inherit; font-size: 14px; color: #1C1917;"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #57534E;">Data od<input type="date" style="height: 42px; padding: 0 10px; border: 1px solid #D6D3D1; border-radius: 10px; font: inherit; font-size: 14px; color: #1C1917;"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #57534E;">Data do<input type="date" style="height: 42px; padding: 0 10px; border: 1px solid #D6D3D1; border-radius: 10px; font: inherit; font-size: 14px; color: #1C1917;"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #57534E;">Dostawa<select style="height: 42px; padding: 0 10px; border: 1px solid #D6D3D1; border-radius: 10px; font: inherit; font-size: 14px; background: #FFFFFF; color: #1C1917;"><option>Każda metoda</option><option>Kurier Poczty Polskiej</option><option>Odbiór w punkcie</option><option>Paczka pocztowa</option></select></label>
+</div>
+
+<sc-if value="{{hasRows}}" hint-placeholder-val="{{true}}">
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px; overflow-x: auto;">
+<table style="width: 100%; border-collapse: collapse; min-width: 960px;">
+<thead><tr style="background: #FAFAF9; color: #57534E; text-align: left;">
+<th style="padding: 12px 16px; font-weight: 500;">Numer</th><th style="padding: 12px; font-weight: 500;">Data</th><th style="padding: 12px; font-weight: 500;">Klient</th><th style="padding: 12px; font-weight: 500; text-align: right;">Produkty</th><th style="padding: 12px; font-weight: 500; text-align: right;">Kwota</th><th style="padding: 12px; font-weight: 500;">Dostawa</th><th style="padding: 12px; font-weight: 500;">Status zamówienia</th><th style="padding: 12px; font-weight: 500;">Status przesyłki</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<tr style="border-top: 1px solid #E7E5E4;">
+<td style="padding: 14px 16px;"><a href="AdminOrder.dc.html" style="font-weight: 600; color: #C2410C;">{{r.id}}</a></td>
+<td style="padding: 14px 12px; white-space: nowrap;">{{r.date}}</td>
+<td style="padding: 14px 12px;"><div style="display: flex; flex-direction: column;"><span style="font-weight: 500;">{{r.client}}</span><span style="font-size: 12px; color: #57534E;">{{r.email}}</span></div></td>
+<td style="padding: 14px 12px; text-align: right;">{{r.items}}</td>
+<td style="padding: 14px 12px; text-align: right; font-weight: 600; white-space: nowrap;">{{r.total}}</td>
+<td style="padding: 14px 12px;">{{r.ship}}</td>
+<td style="padding: 14px 12px;"><span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: {{r.stBg}}; color: {{r.stFg}};">{{r.status}}</span></td>
+<td style="padding: 14px 12px; color: #44403C; white-space: nowrap;">{{r.shipStatus}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-top: 1px solid #E7E5E4; color: #57534E; flex-wrap: wrap; gap: 10px;">
+<span>1–8 z 248 zamówień</span>
+<div style="display: flex; gap: 6px;"><button type="button" style="height: 36px; padding: 0 12px; border: 1px solid #D6D3D1; border-radius: 8px; background: #FFFFFF; font: inherit;">Poprzednia</button><button type="button" style="height: 36px; padding: 0 12px; border: 1px solid #D6D3D1; border-radius: 8px; background: #FFFFFF; font: inherit;">Następna</button></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{false}}">
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px; padding: 56px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center;">
+<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#A8A29E" stroke-width="1.5" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg>
+<h2 style="margin: 0; font-size: 18px;">Brak zamówień</h2>
+<p style="margin: 0; color: #57534E;">Żadne zamówienie nie pasuje do wybranych filtrów.</p>
+<button type="button" style="height: 42px; padding: 0 16px; border: 1px solid #1C1917; border-radius: 10px; background: #FFFFFF; font: inherit; font-weight: 600;">Wyczyść filtry</button>
+</section>
+</sc-if>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"pusta":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const items = [['Dashboard','AdminDashboard.dc.html'],['Zamówienia','AdminOrders.dc.html','12'],['Produkty','AdminProducts.dc.html'],['Kategorie','AdminCategories.dc.html'],['Wysyłka','AdminShipping.dc.html'],['Płatności','AdminPayments.dc.html']];
+    const active = 1;
+    const empty = this.props.pusta ?? false;
+    const q = [['Wszystkie', empty ? '0' : '248'], ['Do wysłania', empty ? '0' : '12'], ['Oczekuje na płatność', empty ? '0' : '3'], ['W realizacji', empty ? '0' : '5'], ['Wysłane', empty ? '0' : '41'], ['Anulowane', empty ? '0' : '2']];
+    const st = {
+      'Opłacone': ['#DCFCE7', '#166534'],
+      'Oczekuje na płatność': ['#FEF3C7', '#92400E'],
+      'W realizacji': ['#FFEDD5', '#9A3412'],
+      'Wysłane': ['#DBEAFE', '#1E40AF'],
+      'Dostarczone': ['#F5F5F4', '#44403C'],
+      'Anulowane': ['#FEE2E2', '#991B1B']
+    };
+    const data = [
+      ['#10482', '3 lis 2026', 'Anna Kowalska', 'anna.kowalska@example.com', 2, '[SUMA] zł', 'Kurier Poczty Polskiej', 'Opłacone', 'Do nadania'],
+      ['#10481', '3 lis 2026', 'Piotr Nowak', 'p.nowak@example.com', 1, '89,00 zł', 'Odbiór w punkcie', 'Opłacone', 'Do nadania'],
+      ['#10480', '3 lis 2026', 'Ewa Mazur', 'ewa.mazur@example.com', 1, '64,00 zł', 'Paczka pocztowa', 'Oczekuje na płatność', '—'],
+      ['#10479', '2 lis 2026', 'Katarzyna Wiśniewska', 'k.wisniewska@example.com', 3, '154,00 zł', 'Paczka pocztowa', 'W realizacji', 'Do nadania'],
+      ['#10478', '2 lis 2026', 'Tomasz Zieliński', 't.zielinski@example.com', 4, '412,50 zł', 'Kurier Poczty Polskiej', 'Wysłane', 'W drodze'],
+      ['#10475', '1 lis 2026', 'Marek Lewandowski', 'marek.l@example.com', 1, '213,00 zł', 'Kurier Poczty Polskiej', 'Dostarczone', 'Doręczona'],
+      ['#10471', '31 paź 2026', 'Joanna Wójcik', 'j.wojcik@example.com', 2, '118,00 zł', 'Odbiór w punkcie', 'Wysłane', 'Czeka w punkcie'],
+      ['#10466', '30 paź 2026', 'Adam Kamiński', 'adam.k@example.com', 1, '59,00 zł', 'Paczka pocztowa', 'Anulowane', '—']
+    ];
+    return {
+      nav: items.map((it, i) => ({ label: it[0], href: it[1], badge: it[2] || '', badgeLabel: (it[2] || '') + ' do wysłania', bg: i === active ? '#C2410C' : 'transparent', color: i === active ? '#FFFFFF' : '#E7E5E4' })),
+      quick: q.map((x, i) => ({ label: x[0], count: x[1], bg: i === 0 ? '#1C1917' : '#FFFFFF', fg: i === 0 ? '#FFFFFF' : '#1C1917', border: i === 0 ? '#1C1917' : '#D6D3D1', countBg: i === 0 ? '#44403C' : '#F5F5F4' })),
+      hasRows: !empty,
+      isEmpty: empty,
+      rows: data.map(d => ({ id: d[0], date: d[1], client: d[2], email: d[3], items: d[4], total: d[5], ship: d[6], status: d[7], shipStatus: d[8], stBg: st[d[7]][0], stFg: st[d[7]][1] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

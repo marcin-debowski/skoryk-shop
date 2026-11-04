@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Admin – produkty</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F5F4}
+a{color:#1C1917;text-decoration:none}a:hover{color:#C2410C}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; display: flex; flex-wrap: wrap; background: #F5F5F4; color: #1C1917; font-family: Inter, system-ui, sans-serif; font-size: 14px;">
+
+<aside style="flex: 1 1 240px; max-width: 260px; min-width: 220px; background: #1C1917; color: #E7E5E4; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box;">
+<div style="padding: 0 10px; display: flex; flex-direction: column; gap: 2px;"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; color: #FFFFFF; letter-spacing: 0.04em;">SKORYK</span><span style="font-size: 12px; color: #A8A29E;">Panel administracyjny</span></div>
+<nav style="display: flex; flex-direction: column; gap: 2px;">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+<a href="{{n.href}}" style="display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 12px; border-radius: 8px; color: {{n.color}}; background: {{n.bg}}; font-weight: 500;">{{n.label}}<sc-if value="{{n.badge}}" hint-placeholder-val="{{false}}"><span aria-label="{{n.badgeLabel}}" style="background: #FFFFFF; color: #9A3412; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px;">{{n.badge}}</span></sc-if></a>
+</sc-for>
+</nav>
+</aside>
+
+<div style="flex: 999 1 560px; min-width: 0;">
+<main style="padding: 32px; display: flex; flex-direction: column; gap: 20px; max-width: 1240px; box-sizing: border-box; width: 100%;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px;">Produkty</h1>
+<a href="AdminProductForm.dc.html" style="height: 44px; padding: 0 18px; display: flex; align-items: center; border-radius: 10px; background: #C2410C; color: #FFFFFF; font-weight: 600;">+ Dodaj produkt</a>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px; padding: 14px;">
+<label style="flex: 1 1 260px; display: flex;"><span style="position: absolute; left: -9999px;">Szukaj produktu</span><input type="search" placeholder="Nazwa lub SKU…" style="flex: 1; min-width: 0; height: 42px; padding: 0 12px; border: 1px solid #D6D3D1; border-radius: 10px; font: inherit;"></label>
+<label><span style="position: absolute; left: -9999px;">Kategoria</span><select style="height: 42px; padding: 0 10px; border: 1px solid #D6D3D1; border-radius: 10px; font: inherit; background: #FFFFFF;"><option>Wszystkie kategorie</option></select></label>
+<label><span style="position: absolute; left: -9999px;">Status</span><select style="height: 42px; padding: 0 10px; border: 1px solid #D6D3D1; border-radius: 10px; font: inherit; background: #FFFFFF;"><option>Każdy status</option><option>Aktywny</option><option>Szkic</option><option>Ukryty</option></select></label>
+<label><span style="position: absolute; left: -9999px;">Stan</span><select style="height: 42px; padding: 0 10px; border: 1px solid #D6D3D1; border-radius: 10px; font: inherit; background: #FFFFFF;"><option>Każdy stan</option><option>Niski stan</option><option>Brak</option></select></label>
+</div>
+
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #FFF7ED; border: 1px solid #FDBA74; border-radius: 10px; flex-wrap: wrap;">
+<strong>Zaznaczono 2</strong>
+<button type="button" style="height: 36px; padding: 0 12px; border: 1px solid #D6D3D1; border-radius: 8px; background: #FFFFFF; font: inherit;">Zmień status</button>
+<button type="button" style="height: 36px; padding: 0 12px; border: 1px solid #D6D3D1; border-radius: 8px; background: #FFFFFF; font: inherit;">Przypisz kategorie</button>
+<button type="button" style="height: 36px; padding: 0 12px; border: 1px solid #FCA5A5; border-radius: 8px; background: #FFFFFF; color: #B91C1C; font: inherit;">Usuń</button>
+</div>
+
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px; overflow-x: auto;">
+<table style="width: 100%; border-collapse: collapse; min-width: 880px;">
+<thead><tr style="background: #FAFAF9; color: #57534E; text-align: left;">
+<th style="padding: 12px 16px; width: 32px;"><label><span style="position: absolute; left: -9999px;">Zaznacz wszystkie</span><input type="checkbox" style="width: 16px; height: 16px; accent-color: #C2410C;"></label></th>
+<th style="padding: 12px; font-weight: 500;">Produkt</th><th style="padding: 12px; font-weight: 500;">SKU</th><th style="padding: 12px; font-weight: 500;">Kategorie</th><th style="padding: 12px; font-weight: 500; text-align: right;">Cena</th><th style="padding: 12px; font-weight: 500; text-align: right;">Stan</th><th style="padding: 12px; font-weight: 500;">Status</th><th style="padding: 12px;"><span style="position: absolute; left: -9999px;">Akcje</span></th>
+</tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<tr style="border-top: 1px solid #E7E5E4; background: {{r.rowBg}};">
+<td style="padding: 12px 16px;"><label><span style="position: absolute; left: -9999px;">Zaznacz {{r.name}}</span><input type="checkbox" checked="{{r.checked}}" style="width: 16px; height: 16px; accent-color: #C2410C;"></label></td>
+<td style="padding: 10px 12px;"><div style="display: flex; align-items: center; gap: 12px;"><div style="width: 44px; height: 44px; border-radius: 8px; background: #EFECE8; flex: 0 0 auto;"></div><a href="AdminProductForm.dc.html" style="font-weight: 600;">{{r.name}}</a></div></td>
+<td style="padding: 12px; font-family: ui-monospace, monospace; font-size: 13px;">{{r.sku}}</td>
+<td style="padding: 12px;"><span title="{{r.catAll}}" style="display: inline-flex; gap: 6px; align-items: center;">{{r.cat}}<sc-if value="{{r.more}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: #F5F5F4; color: #44403C;">{{r.more}}</span></sc-if></span></td>
+<td style="padding: 12px; text-align: right; font-weight: 600; white-space: nowrap;">{{r.price}}</td>
+<td style="padding: 12px; text-align: right; color: {{r.stockColor}}; font-weight: 600; white-space: nowrap;">{{r.stock}}</td>
+<td style="padding: 12px;"><span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{r.stBg}}; color: {{r.stFg}};">{{r.status}}</span></td>
+<td style="padding: 12px;"><button type="button" aria-label="Więcej akcji" style="width: 36px; height: 36px; border: 0; border-radius: 8px; background: #F5F5F4; font-size: 18px;">⋯</button></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-top: 1px solid #E7E5E4; color: #57534E; flex-wrap: wrap; gap: 10px;">
+<span>1–8 z [liczba] produktów</span>
+<div style="display: flex; gap: 6px;"><button type="button" style="height: 36px; padding: 0 12px; border: 1px solid #D6D3D1; border-radius: 8px; background: #FFFFFF; font: inherit;">Poprzednia</button><button type="button" style="height: 36px; padding: 0 12px; border: 1px solid #D6D3D1; border-radius: 8px; background: #FFFFFF; font: inherit;">Następna</button></div>
+</div>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const items = [['Dashboard','AdminDashboard.dc.html'],['Zamówienia','AdminOrders.dc.html','12'],['Produkty','AdminProducts.dc.html'],['Kategorie','AdminCategories.dc.html'],['Wysyłka','AdminShipping.dc.html'],['Płatności','AdminPayments.dc.html']];
+    const active = 2;
+    const st = { 'Aktywny': ['#DCFCE7', '#166534'], 'Szkic': ['#F5F5F4', '#44403C'], 'Ukryty': ['#FEF3C7', '#92400E'] };
+    const data = [
+      ['Kubek ceramiczny 350 ml', 'KUB-350', ['Kubki i filiżanki', 'Dom i kuchnia'], '49,00 zł', 42, 'Aktywny', true],
+      ['Kubek emaliowany 350 ml', 'KUB-EMA', ['Kubki i filiżanki'], '39,00 zł', 3, 'Aktywny', true],
+      ['Słuchawki bezprzewodowe', 'SLU-BT1', ['Elektronika', 'Sport'], '199,00 zł', 1, 'Aktywny', false],
+      ['Bluza bawełniana z kapturem', 'BLU-KAP', ['Damska', 'Męska', 'Sport'], '149,00 zł', 4, 'Aktywny', false],
+      ['Butelka termiczna 750 ml', 'BUT-750', ['Sport'], '79,00 zł', 0, 'Ukryty', false],
+      ['Talerz płaski 27 cm', 'TAL-27', ['Talerze i miski'], '35,00 zł', 120, 'Aktywny', false],
+      ['Koszulka basic', 'KOS-BAS', ['Męska'], '59,00 zł', 7, 'Szkic', false],
+      ['Ładowarka USB-C 30 W', 'LAD-30W', ['Elektronika'], '89,00 zł', 25, 'Aktywny', false]
+    ];
+    return {
+      nav: items.map((it, i) => ({ label: it[0], href: it[1], badge: it[2] || '', badgeLabel: (it[2] || '') + ' do wysłania', bg: i === active ? '#C2410C' : 'transparent', color: i === active ? '#FFFFFF' : '#E7E5E4' })),
+      rows: data.map(d => ({
+        name: d[0], sku: d[1], cat: d[2][0], catAll: d[2].join(', '), more: d[2].length > 1 ? '+' + (d[2].length - 1) : '',
+        price: d[3], stock: d[4] + ' szt.', stockColor: d[4] === 0 ? '#B91C1C' : (d[4] < 10 ? '#B45309' : '#1C1917'),
+        status: d[5], stBg: st[d[5]][0], stFg: st[d[5]][1], checked: d[6], rowBg: d[6] ? '#FFFBF5' : '#FFFFFF'
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

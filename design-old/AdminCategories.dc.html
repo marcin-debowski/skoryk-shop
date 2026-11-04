@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Zamówienie</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAFAF9}
+a{color:#1C1917;text-decoration:none}a:hover{color:#C2410C}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; background: #FAFAF9; color: #1C1917; font-family: Inter, system-ui, sans-serif; font-size: 15px;">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E7E5E4;">
+<div style="max-width: 1280px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+<a href="Main.dc.html" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.04em;">SKORYK</a>
+<ol aria-label="Kroki zamówienia" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px;">
+<li style="display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #F5F5F4; color: #15803D; font-weight: 600;">✓ Koszyk</li>
+<li style="display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #1C1917; color: #FFFFFF; font-weight: 600;">2 Dane i dostawa</li>
+<li style="display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid #D6D3D1; color: #57534E;">3 Płatność</li>
+<li style="display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid #D6D3D1; color: #57534E;">4 Potwierdzenie</li>
+</ol>
+</div>
+</header>
+
+<main style="max-width: 1280px; margin: 0 auto; padding: 32px 24px 64px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start;">
+
+<form style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
+
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 18px;">
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px;">Dane do wysyłki</h2>
+<span style="font-size: 14px; color: #57534E;">Masz konto? <a href="#" style="color: #C2410C; font-weight: 600;">Zaloguj się</a></span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500;">Imię<input style="height: 46px; padding: 0 14px; border: 1px solid #D6D3D1; border-radius: 10px; font: inherit; font-weight: 400;"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500;">Nazwisko<input style="height: 46px; padding: 0 14px; border: 1px solid #D6D3D1; border-radius: 10px; font: inherit; font-weight: 400;"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500;">E-mail<input type="email" style="height: 46px; padding: 0 14px; border: 1px solid #D6D3D1; border-radius: 10px; font: inherit; font-weight: 400;"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500;">Telefon<input type="tel" style="height: 46px; padding: 0 14px; border: 1px solid #D6D3D1; border-radius: 10px; font: inherit; font-weight: 400;"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; grid-column: 1 / -1;">Ulica i numer<input style="height: 46px; padding: 0 14px; border: 1px solid #D6D3D1; border-radius: 10px; font: inherit; font-weight: 400;"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500;">Kod pocztowy<input placeholder="00-000" style="height: 46px; padding: 0 14px; border: 1px solid #D6D3D1; border-radius: 10px; font: inherit; font-weight: 400;"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500;">Miejscowość<input style="height: 46px; padding: 0 14px; border: 1px solid #D6D3D1; border-radius: 10px; font: inherit; font-weight: 400;"></label>
+</div>
+<label style="display: flex; gap: 10px; align-items: center;"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #C2410C;"> Chcę fakturę na firmę (NIP)</label>
+<label style="display: flex; gap: 10px; align-items: center;"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #C2410C;"> Załóż konto przy zamówieniu</label>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px;">
+<h2 style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 24px;">Dostawa – Poczta Polska</h2>
+<label style="display: flex; gap: 16px; align-items: center; padding: 18px; border: 2px solid #C2410C; border-radius: 12px; background: #FFF7ED;">
+<input type="radio" name="ship" checked style="width: 20px; height: 20px; accent-color: #C2410C;">
+<span style="flex: 1;"><strong style="display: block;">Kurier Pocztex</strong><span style="font-size: 14px; color: #57534E;">Dostawa pod wskazany adres, 1–2 dni robocze</span></span>
+<strong>[CENA] zł</strong>
+</label>
+<label style="display: flex; gap: 16px; align-items: center; padding: 18px; border: 1px solid #D6D3D1; border-radius: 12px;">
+<input type="radio" name="ship" style="width: 20px; height: 20px; accent-color: #C2410C;">
+<span style="flex: 1;"><strong style="display: block;">Odbiór w punkcie</strong><span style="font-size: 14px; color: #57534E;">Placówka pocztowa, automat lub punkt partnerski</span></span>
+<strong>[CENA] zł</strong>
+</label>
+<div style="margin-left: 54px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 14px 16px; border: 1px dashed #D6D3D1; border-radius: 12px; font-size: 14px; color: #57534E;">
+<span style="flex: 1 1 200px;">Nie wybrano punktu odbioru</span>
+<button type="button" style="height: 44px; padding: 0 16px; border: 1px solid #1C1917; border-radius: 10px; background: #FFFFFF; font: inherit; font-weight: 600; color: #1C1917;">Wybierz punkt na mapie</button>
+</div>
+<label style="display: flex; gap: 16px; align-items: center; padding: 18px; border: 1px solid #D6D3D1; border-radius: 12px;">
+<input type="radio" name="ship" style="width: 20px; height: 20px; accent-color: #C2410C;">
+<span style="flex: 1;"><strong style="display: block;">Paczka pocztowa</strong><span style="font-size: 14px; color: #57534E;">Ekonomiczna, 2–4 dni robocze</span></span>
+<strong>[CENA] zł</strong>
+</label>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px;">
+<h2 style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 24px;">Płatność</h2>
+<p style="margin: 0; color: #57534E; font-size: 14px;">Płatność obsługuje [BRAMKA PŁATNOŚCI]. Po złożeniu zamówienia zostaniesz przekierowany na stronę płatności.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;">
+<label style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px; border: 2px solid #C2410C; border-radius: 12px; background: #FFF7ED; font-weight: 600;"><input type="radio" name="pay" checked style="accent-color: #C2410C;">BLIK</label>
+<label style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px; border: 1px solid #D6D3D1; border-radius: 12px; font-weight: 600;"><input type="radio" name="pay" style="accent-color: #C2410C;">Szybki przelew</label>
+<label style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px; border: 1px solid #D6D3D1; border-radius: 12px; font-weight: 600;"><input type="radio" name="pay" style="accent-color: #C2410C;">Karta płatnicza</label>
+</div>
+</section>
+</form>
+
+<aside style="flex: 1 1 320px; max-width: 420px; display: flex; flex-direction: column; gap: 16px; background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 16px; padding: 24px;">
+<h2 style="margin: 0; font-size: 18px;">Twoje zamówienie</h2>
+<div style="display: flex; gap: 12px; align-items: center;"><div style="width: 56px; height: 56px; border-radius: 10px; background: #EFECE8;"></div><span style="flex: 1; font-size: 14px;">Kubek ceramiczny 350 ml × 1</span><span style="font-size: 14px;">49,00 zł</span></div>
+<div style="display: flex; gap: 12px; align-items: center;"><div style="width: 56px; height: 56px; border-radius: 10px; background: #EFECE8;"></div><span style="flex: 1; font-size: 14px;">Słuchawki bezprzewodowe × 1</span><span style="font-size: 14px;">198,00 zł</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid #E7E5E4; font-size: 14px;">
+<div style="display: flex; justify-content: space-between;"><span style="color: #57534E;">Produkty</span><span>247,00 zł</span></div>
+<div style="display: flex; justify-content: space-between; color: #15803D;"><span>Rabat</span><span>−24,70 zł</span></div>
+<div style="display: flex; justify-content: space-between;"><span style="color: #57534E;">Kurier Pocztex</span><span>[CENA] zł</span></div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 14px; border-top: 1px solid #E7E5E4;"><strong>Do zapłaty</strong><span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700;">[SUMA] zł</span></div>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5;"><input type="checkbox" style="width: 18px; height: 18px; margin-top: 1px; accent-color: #C2410C;"> <span>Akceptuję <a href="#" style="color: #C2410C;">regulamin</a> i <a href="#" style="color: #C2410C;">politykę prywatności</a> *</span></label>
+<button type="submit" style="height: 54px; border: 0; border-radius: 10px; background: #C2410C; color: #FFFFFF; font: inherit; font-weight: 600; font-size: 16px;">Zamawiam i płacę</button>
+<span style="font-size: 12px; color: #57534E; text-align: center;">Zamówienie z obowiązkiem zapłaty</span>
+</aside>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

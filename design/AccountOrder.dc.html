@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Szczegóły zamówienia</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAFAF9}
+a{color:#1C1917;text-decoration:none}a:hover{color:#C2410C}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; background: #FAFAF9; color: #1C1917; font-family: Inter, system-ui, sans-serif; font-size: 15px; display: flex; flex-direction: column;">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E7E5E4;">
+<div style="max-width: 1280px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+<a href="Main.dc.html" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.04em;">SKORYK</a>
+<nav style="display: flex; gap: 8px; align-items: center;">
+<a href="AccountOrders.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 14px; font-weight: 600; color: #C2410C;">Anna K.</a>
+<a href="Cart.dc.html" style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 10px; background: #FFEDD5;">Koszyk <span style="background: #C2410C; color: #FFFFFF; border-radius: 999px; font-size: 12px; font-weight: 600; padding: 2px 8px;">2</span></a>
+</nav>
+</div>
+</header>
+
+<main style="flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 32px 24px 64px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start;">
+
+<nav aria-label="Konto" style="flex: 1 1 220px; max-width: 260px; display: flex; flex-direction: column; gap: 4px; background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 16px; padding: 12px;">
+<span style="padding: 8px 12px 12px; font-weight: 600;">Moje konto</span>
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="4">
+<a href="{{n.href}}" style="height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; background: {{n.bg}}; color: {{n.color}}; font-weight: {{n.weight}};">{{n.label}}</a>
+</sc-for>
+</nav>
+
+<section style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
+<a href="AccountOrders.dc.html" style="color: #57534E; min-height: 32px; display: flex; align-items: center;">← Moje zamówienia</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px;">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px;">Zamówienie #10482</h1>
+<span style="padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #DCFCE7; color: #166534;">Opłacone</span>
+<span style="color: #57534E;">3 lis 2026</span>
+</div>
+
+<ol aria-label="Status zamówienia" style="list-style: none; margin: 0; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 8px; background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px;">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+<li style="flex: 1 1 110px; display: flex; flex-direction: column; gap: 6px;"><div style="height: 6px; border-radius: 999px; background: {{s.bar}};"></div><strong style="color: {{s.fg}}; font-size: 14px;">{{s.label}}</strong></li>
+</sc-for>
+</ol>
+
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px;">
+<h2 style="margin: 0; font-size: 17px; padding: 20px 24px 8px;">Produkty</h2>
+<div style="display: flex; gap: 14px; align-items: center; padding: 14px 24px; border-top: 1px solid #F5F5F4;"><div style="width: 56px; height: 56px; border-radius: 10px; background: #EFECE8; flex: 0 0 auto;"></div><a href="Product.dc.html" style="flex: 1; font-weight: 500;">Kubek ceramiczny 350 ml × 1</a><span>49,00 zł</span></div>
+<div style="display: flex; gap: 14px; align-items: center; padding: 14px 24px; border-top: 1px solid #F5F5F4;"><div style="width: 56px; height: 56px; border-radius: 10px; background: #EFECE8; flex: 0 0 auto;"></div><a href="Product.dc.html" style="flex: 1; font-weight: 500;">Słuchawki bezprzewodowe × 1</a><span>199,00 zł</span></div>
+<div style="padding: 16px 24px; border-top: 1px solid #E7E5E4; display: flex; flex-direction: column; gap: 8px; font-size: 14px;">
+<div style="display: flex; justify-content: space-between;"><span style="color: #57534E;">Produkty</span><span>248,00 zł</span></div>
+<div style="display: flex; justify-content: space-between;"><span style="color: #57534E;">Kurier Poczty Polskiej</span><span>[CENA] zł</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 16px;"><strong>Razem</strong><strong>[SUMA] zł</strong></div>
+</div>
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 8px;">
+<h2 style="margin: 0 0 4px; font-size: 16px;">Dostawa</h2>
+<strong>Kurier Poczty Polskiej</strong>
+<span style="font-size: 14px; color: #57534E;">Numer przesyłki: zostanie nadany po wysyłce</span>
+<a href="Tracking.dc.html" style="color: #C2410C; font-weight: 600; font-size: 14px; margin-top: 4px;">Śledź przesyłkę →</a>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 4px;">
+<h2 style="margin: 0 0 8px; font-size: 16px;">Adres dostawy</h2>
+<span>Anna Kowalska</span><span>ul. Przykładowa 12/4</span><span>00-001 Warszawa</span><span style="color: #57534E; font-size: 14px;">+48 600 000 000</span>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 6px;">
+<h2 style="margin: 0 0 6px; font-size: 16px;">Płatność</h2>
+<span>ZEN</span>
+<span style="color: #166534; font-weight: 600; font-size: 14px;">Opłacone 3 lis 2026, 11:24</span>
+</section>
+</div>
+
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px; padding: 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;">
+<span style="color: #57534E; font-size: 14px;">Chcesz zwrócić produkt lub zgłosić reklamację?</span>
+<a href="StaticPage.dc.html" style="height: 44px; padding: 0 16px; display: flex; align-items: center; border: 1px solid #1C1917; border-radius: 10px; font-weight: 600;">Zwroty i reklamacje</a>
+</section>
+</section>
+</main>
+
+<footer style="border-top: 1px solid #E7E5E4; background: #FFFFFF;">
+<div style="max-width: 1280px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 20px; font-size: 13px; color: #57534E;">
+<a href="StaticPage.dc.html" style="color: #57534E;">Regulamin</a><a href="StaticPage.dc.html" style="color: #57534E;">Polityka prywatności</a><a href="StaticPage.dc.html" style="color: #57534E;">Zwroty i reklamacje</a><a href="StaticPage.dc.html" style="color: #57534E;">Kontakt</a>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const navItems = [['Zamówienia', 'AccountOrders.dc.html'], ['Adresy', 'AccountAddresses.dc.html'], ['Dane konta', 'AccountProfile.dc.html'], ['Wyloguj się', 'Main.dc.html']];
+    const steps = ['Przyjęte', 'Opłacone', 'W realizacji', 'Wysłane', 'Dostarczone'];
+    const done = 2;
+    return {
+      nav: navItems.map((n, i) => ({ label: n[0], href: n[1], bg: i === 0 ? '#FFF7ED' : 'transparent', color: i === 0 ? '#C2410C' : '#1C1917', weight: i === 0 ? '600' : '400' })),
+      steps: steps.map((s, i) => ({ label: s, bar: i < done ? '#C2410C' : '#E7E5E4', fg: i < done ? '#1C1917' : '#57534E' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

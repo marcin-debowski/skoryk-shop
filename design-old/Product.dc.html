@@ -1,0 +1,104 @@
+# Skoryk Shop – widoki do implementacji
+
+Projekt widoków sklepu internetowego (frontend: Angular, backend: ASP.NET Core Web API).
+Ten folder jest **referencją wizualną** – nie kopiuj plików 1:1, tylko odtwórz układ, style i treści w komponentach Angulara.
+
+## Format plików `*.dc.html`
+
+Każdy plik to jeden ekran zapisany w formacie edytora projektów:
+
+- markup ekranu jest wewnątrz `<x-dc>…</x-dc>`, style są inline,
+- `{{nazwa}}` to miejsca na dane, `<sc-for list="{{items}}" as="p">` to pętla (odpowiednik `@for`), `<sc-if>` to warunek (`@if`),
+- przykładowe dane są w bloku `<script type="text/x-dc">` w metodzie `renderVals()` – traktuj je jak mocki,
+- linia `<script src="./support.js">` i tagi `<helmet>` dotyczą tylko edytora – pomiń je.
+
+## Ekrany → trasy → komponenty
+
+### Sklep (`shop`, lazy-loaded)
+
+| Plik | Trasa | Komponent |
+|---|---|---|
+| `Main.dc.html` | `/` | `HomePageComponent` |
+| `Category.dc.html` | `/kategoria/:slug` (też `/szukaj?q=`) | `ProductListPageComponent` |
+| `Product.dc.html` | `/produkt/:slug` | `ProductPageComponent` |
+| `Cart.dc.html` | `/koszyk` | `CartPageComponent` |
+| `Checkout.dc.html` | `/zamowienie` | `CheckoutPageComponent` |
+
+Wspólne: `ShopHeaderComponent` (logo, wyszukiwarka, konto, koszyk z licznikiem, menu kategorii), `ShopFooterComponent`, `ProductCardComponent` (karta na liście i na stronie głównej).
+
+### Panel admina (`admin`, lazy-loaded, guard z rolą Admin)
+
+| Plik | Trasa | Komponent |
+|---|---|---|
+| `AdminDashboard.dc.html` | `/admin` | `DashboardComponent` |
+| `AdminCategories.dc.html` | `/admin/kategorie` | `CategoriesComponent` (drzewo + formularz) |
+| `AdminProducts.dc.html` | `/admin/produkty` | `ProductListComponent` |
+| `AdminProductForm.dc.html` | `/admin/produkty/nowy`, `/admin/produkty/:id` | `ProductFormComponent` |
+| `AdminOrder.dc.html` | `/admin/zamowienia/:id` | `OrderDetailsComponent` |
+
+Wspólne: `AdminLayoutComponent` z bocznym menu: Dashboard, Zamówienia, Produkty, Kategorie, Klienci, Rabaty, Wysyłka, Płatności, Ustawienia.
+
+Brakujące widoki (do zaprojektowania lub zbudowania analogicznie): lista zamówień w adminie, konto klienta (`/konto`), strona wyniku płatności (`/zamowienie/:id/status`), strony statyczne, ustawienia wysyłki i płatności.
+
+## Założenia biznesowe
+
+- **Produkty nie mają atrybutów ani wariantów** (na razie). Produkt = jedna cena, jeden SKU, jeden stan magazynowy. Model danych warto przygotować tak, żeby warianty dało się dodać później.
+- **Dostawa wyłącznie Pocztą Polską**: Kurier Pocztex, odbiór w punkcie (placówka / automat / punkt partnerski, wybór na mapie), paczka pocztowa. Waga i wymiary produktu służą do wyliczenia gabarytu.
+- **Płatność przez bramkę** ([BRAMKA PŁATNOŚCI] – do wyboru, np. Przelewy24 / PayU / Tpay): BLIK, szybki przelew, karta. Klient jest przekierowywany do bramki po złożeniu zamówienia.
+- Status `Opłacone` ustawiamy **wyłącznie na podstawie webhooka** z bramki (z weryfikacją podpisu), nigdy na podstawie powrotu klienta na stronę.
+- Statusy zamówienia: `Nowe → OczekujeNaPlatnosc → Oplacone → WRealizacji → Wyslane → Dostarczone`, plus `Anulowane`, `Zwrot`.
+- Cena: brutto + stawka VAT, opcjonalna cena promocyjna, „najniższa cena z 30 dni” (dyrektywa Omnibus) liczona automatycznie.
+
+## Wartości do uzupełnienia
+
+Wszystko w nawiasach kwadratowych to placeholdery: `[BRAMKA PŁATNOŚCI]`, `[CENA] zł` (koszty dostawy), `[KWOTA]` (próg darmowej dostawy), `[SUMA]`, `[liczba]`, dane firmy w stopce. Liczby na dashboardzie, nazwy produktów i klientów są przykładowe.
+
+## Styl
+
+| Token | Wartość | Użycie |
+|---|---|---|
+| `--color-bg` | `#FAFAF9` | tło sklepu |
+| `--color-bg-admin` | `#F5F5F4` | tło panelu |
+| `--color-surface` | `#FFFFFF` | karty, sekcje |
+| `--color-ink` | `#1C1917` | tekst, ciemne przyciski, sidebar admina, stopka |
+| `--color-muted` | `#57534E` | tekst pomocniczy |
+| `--color-border` | `#E7E5E4` | obramowania kart |
+| `--color-input-border` | `#D6D3D1` | obramowania pól |
+| `--color-accent` | `#C2410C` | główne CTA, aktywne elementy |
+| `--color-accent-soft` | `#FFEDD5` / `#FFF7ED` | tła wyróżnień |
+| `--color-success` | `#15803D` (tekst), `#DCFCE7` / `#166534` (badge) | dostępność, opłacone |
+| `--color-warning` | `#B45309`, `#FEF3C7` / `#92400E` | niski stan, do nadania |
+| `--color-danger` | `#B91C1C`, `#FCA5A5` | usuwanie, zwroty |
+
+- Fonty (Google Fonts): **Space Grotesk** 500/700 – nagłówki, logo, ceny; **Inter** 400/500/600 – tekst.
+- Zaokrąglenia: 10px (pola, przyciski), 14–16px (karty), 20px (hero), 999px (pigułki/badge).
+- Minimalna wysokość klikalnych elementów: 44px.
+- Kontener sklepu: `max-width: 1280px`, padding 24px. Układy oparte na flex-wrap / grid `auto-fill`, żeby działały na telefonie.
+
+## Endpointy API potrzebne widokom (szkic)
+
+Sklep:
+- `GET /api/categories` (drzewo), `GET /api/categories/{slug}`
+- `GET /api/products?category=&q=&priceMin=&priceMax=&inStock=&promo=&sort=&page=`
+- `GET /api/products/{slug}`, `GET /api/products/{id}/related`
+- `GET/POST/PUT/DELETE /api/cart` (lub koszyk po stronie klienta + walidacja przy zamówieniu)
+- `GET /api/shipping-methods`, `POST /api/discounts/validate`
+- `POST /api/orders` → zwraca URL przekierowania do bramki
+- `POST /api/payments/webhook` (notyfikacja z bramki)
+- `GET /api/orders/{id}/status`
+
+Admin:
+- `GET /api/admin/dashboard`
+- CRUD `/api/admin/categories` + `PUT /api/admin/categories/order` (drag & drop)
+- CRUD `/api/admin/products`, `POST /api/admin/products/{id}/images`, akcje masowe
+- `GET /api/admin/orders`, `GET /api/admin/orders/{id}`, `PUT /api/admin/orders/{id}/status`, notatki
+- `POST /api/admin/orders/{id}/shipment` (utworzenie przesyłki w API Poczty Polskiej), `GET …/label` (etykieta PDF)
+- `POST /api/admin/orders/{id}/refund`
+
+## Sugerowana kolejność pracy w Claude Code
+
+1. Szkielet Angulara: routing z obszarami `shop` i `admin`, zmienne SCSS z tabeli wyżej, fonty.
+2. Layouty: `ShopHeader`/`ShopFooter`, `AdminLayout` z menu.
+3. Sklep: strona główna → lista produktów → karta produktu → koszyk → checkout (na mockach).
+4. Admin: kategorie → produkty (lista + formularz) → zamówienia.
+5. Backend ASP.NET Core: encje, API, potem integracja z bramką i Pocztą Polską.

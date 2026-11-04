@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Admin – zamówienie</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F5F4}
+a{color:#1C1917;text-decoration:none}a:hover{color:#C2410C}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; display: flex; flex-wrap: wrap; background: #F5F5F4; color: #1C1917; font-family: Inter, system-ui, sans-serif; font-size: 14px;">
+
+<aside style="flex: 1 1 240px; max-width: 260px; min-width: 220px; background: #1C1917; color: #E7E5E4; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box;">
+<div style="padding: 0 10px; display: flex; flex-direction: column; gap: 2px;"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; color: #FFFFFF; letter-spacing: 0.04em;">SKORYK</span><span style="font-size: 12px; color: #A8A29E;">Panel administracyjny</span></div>
+<nav style="display: flex; flex-direction: column; gap: 2px;">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+<a href="{{n.href}}" style="display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 12px; border-radius: 8px; color: {{n.color}}; background: {{n.bg}}; font-weight: 500;">{{n.label}}<sc-if value="{{n.badge}}" hint-placeholder-val="{{false}}"><span aria-label="{{n.badgeLabel}}" style="background: #FFFFFF; color: #9A3412; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px;">{{n.badge}}</span></sc-if></a>
+</sc-for>
+</nav>
+</aside>
+
+<div style="flex: 999 1 560px; min-width: 0;">
+<main style="padding: 32px; display: flex; flex-direction: column; gap: 20px; max-width: 1240px; box-sizing: border-box; width: 100%;">
+<a href="AdminOrders.dc.html" style="color: #57534E; min-height: 32px; display: flex; align-items: center;">← Zamówienia</a>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+<div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px;">Zamówienie #10482</h1>
+<span style="padding: 6px 12px; border-radius: 999px; background: {{pillBg}}; color: {{pillFg}}; font-weight: 600;">{{pillLabel}}</span>
+<span style="color: #57534E;">3 lis 2026, 11:20</span>
+</div>
+<label style="display: flex; align-items: center; gap: 8px;"><span style="position: absolute; left: -9999px;">Zmień status</span><select style="height: 44px; padding: 0 10px; border: 1px solid #D6D3D1; border-radius: 10px; font: inherit; background: #FFFFFF;"><option>Zmień status…</option><option>W realizacji</option><option>Wysłane</option><option>Dostarczone</option><option>Anulowane</option></select></label>
+</div>
+
+<ol aria-label="Historia statusów" style="list-style: none; margin: 0; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 8px; background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px;">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="6">
+<li style="flex: 1 1 120px; display: flex; flex-direction: column; gap: 6px;">
+<div style="height: 6px; border-radius: 999px; background: {{s.bar}};"></div>
+<strong style="color: {{s.fg}};">{{s.label}}</strong>
+<span style="font-size: 12px; color: #57534E;">{{s.time}}</span>
+</li>
+</sc-for>
+</ol>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start;">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
+
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px;">
+<h2 style="margin: 0; font-size: 17px; padding: 20px 24px;">Produkty</h2>
+<div style="overflow-x: auto;">
+<table style="width: 100%; border-collapse: collapse; min-width: 520px;">
+<thead><tr style="background: #FAFAF9; color: #57534E; text-align: left;"><th style="padding: 10px 24px; font-weight: 500;">Produkt</th><th style="padding: 10px 12px; font-weight: 500;">SKU</th><th style="padding: 10px 12px; font-weight: 500; text-align: right;">Ilość</th><th style="padding: 10px 24px; font-weight: 500; text-align: right;">Wartość</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #E7E5E4;"><td style="padding: 12px 24px;"><div style="display: flex; gap: 12px; align-items: center;"><div style="width: 44px; height: 44px; border-radius: 8px; background: #EFECE8; flex: 0 0 auto;"></div><strong>Kubek ceramiczny 350 ml</strong></div></td><td style="padding: 12px; font-family: ui-monospace, monospace; font-size: 13px;">KUB-350</td><td style="padding: 12px; text-align: right;">1</td><td style="padding: 12px 24px; text-align: right;">49,00 zł</td></tr>
+<tr style="border-top: 1px solid #E7E5E4;"><td style="padding: 12px 24px;"><div style="display: flex; gap: 12px; align-items: center;"><div style="width: 44px; height: 44px; border-radius: 8px; background: #EFECE8; flex: 0 0 auto;"></div><strong>Słuchawki bezprzewodowe</strong></div></td><td style="padding: 12px; font-family: ui-monospace, monospace; font-size: 13px;">SLU-BT1</td><td style="padding: 12px; text-align: right;">1</td><td style="padding: 12px 24px; text-align: right;">199,00 zł</td></tr>
+</tbody>
+</table>
+</div>
+<div style="padding: 16px 24px; border-top: 1px solid #E7E5E4; display: flex; flex-direction: column; gap: 6px; align-items: flex-end;">
+<span style="color: #57534E;">Produkty: 248,00 zł · Dostawa: [CENA] zł</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700;">Razem: [SUMA] zł</span>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+<h2 style="margin: 0; font-size: 17px;">Wysyłka – Poczta Polska</h2>
+<span style="padding: 4px 10px; border-radius: 999px; background: {{shipBg}}; color: {{shipFg}}; font-weight: 600; font-size: 12px;">{{shipLabel}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px;">
+<div><span style="display: block; color: #57534E; font-size: 12px;">Usługa</span><strong>Kurier Poczty Polskiej</strong></div>
+<div><span style="display: block; color: #57534E; font-size: 12px;">Waga paczki</span><strong>0,9 kg</strong></div>
+<div><span style="display: block; color: #57534E; font-size: 12px;">Gabaryt</span><strong>[S / M / L]</strong></div>
+<div><span style="display: block; color: #57534E; font-size: 12px;">Numer nadania</span><strong style="color: #57534E;">{{trackNo}}</strong></div>
+</div>
+<sc-if value="{{canShip}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; gap: 10px; flex-wrap: wrap;">
+<button type="button" style="height: 46px; padding: 0 18px; border: 0; border-radius: 10px; background: #C2410C; color: #FFFFFF; font: inherit; font-weight: 600;">Nadaj przesyłkę</button>
+<button type="button" disabled style="height: 46px; padding: 0 18px; border: 1px solid #D6D3D1; border-radius: 10px; background: #F5F5F4; color: #78716C; font: inherit; font-weight: 500;">Pobierz etykietę PDF</button>
+</div>
+</sc-if>
+<sc-if value="{{noShip}}" hint-placeholder-val="{{false}}">
+<span style="color: #57534E;">{{noShipText}}</span>
+</sc-if>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px;">
+<h2 style="margin: 0; font-size: 17px;">Notatki wewnętrzne</h2>
+<label style="display: flex;"><span style="position: absolute; left: -9999px;">Nowa notatka</span><textarea rows="3" placeholder="Dodaj notatkę widoczną tylko dla obsługi sklepu…" style="flex: 1; padding: 10px 12px; border: 1px solid #D6D3D1; border-radius: 10px; font: inherit; resize: vertical;"></textarea></label>
+<button type="button" style="align-self: flex-end; height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: #1C1917; color: #FFFFFF; font: inherit; font-weight: 600;">Dodaj notatkę</button>
+</section>
+</div>
+
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px;">
+<h2 style="margin: 0 0 4px; font-size: 16px;">Klient</h2>
+<strong>Anna Kowalska</strong>
+<a href="#" style="color: #C2410C;">anna.kowalska@example.com</a>
+<span>+48 600 000 000</span>
+<span style="font-size: 12px; color: #57534E;">Konto klienta · 4 zamówienia</span>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 6px;">
+<h2 style="margin: 0 0 6px; font-size: 16px;">Adres dostawy</h2>
+<span>Anna Kowalska</span><span>ul. Przykładowa 12/4</span><span>00-001 Warszawa</span>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px;">
+<h2 style="margin: 0 0 4px; font-size: 16px;">Płatność</h2>
+<div style="display: flex; justify-content: space-between; gap: 10px;"><span style="color: #57534E;">Bramka</span><strong>ZEN</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 10px;"><span style="color: #57534E;">Metoda</span><strong>[METODA PŁATNOŚCI]</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 10px;"><span style="color: #57534E;">ID transakcji</span><span style="font-family: ui-monospace, monospace; font-size: 12px;">[ID_TRANSAKCJI]</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px;"><span style="color: #57534E;">Status</span><span style="color: {{payColor}}; font-weight: 600; text-align: right;">{{payStatus}}</span></div>
+<sc-if value="{{canRefund}}" hint-placeholder-val="{{true}}">
+<a href="AdminOrderRefund.dc.html" style="height: 42px; display: flex; align-items: center; justify-content: center; border: 1px solid #FCA5A5; border-radius: 10px; background: #FFFFFF; color: #B91C1C; font-weight: 600; margin-top: 6px;">Zwrot środków</a>
+</sc-if>
+<sc-if value="{{refunded}}" hint-placeholder-val="{{false}}">
+<div style="padding: 12px; border-radius: 10px; background: #FEF3C7; color: #92400E;">Zwrot 248,00 zł zlecony w ZEN · powód: odstąpienie od umowy</div>
+</sc-if>
+</section>
+</div>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"status":{"editor":"enum","options":["oplacone","platnosc-nieudana","anulowane","zwrot"],"default":"oplacone"},"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const items = [['Dashboard','AdminDashboard.dc.html'],['Zamówienia','AdminOrders.dc.html','12'],['Produkty','AdminProducts.dc.html'],['Kategorie','AdminCategories.dc.html'],['Wysyłka','AdminShipping.dc.html'],['Płatności','AdminPayments.dc.html']];
+    const active = 1;
+    const s = this.props.status ?? 'oplacone';
+    const ok = '#C2410C', todo = '#E7E5E4', bad = '#B91C1C', warn = '#D97706';
+    const mk = (list) => list.map(([label, time, kind]) => ({
+      label, time: time || '—',
+      bar: kind === 'done' ? ok : kind === 'bad' ? bad : kind === 'warn' ? warn : todo,
+      fg: kind === 'todo' ? '#57534E' : kind === 'bad' ? '#991B1B' : '#1C1917'
+    }));
+    const statusMap = {
+      'oplacone': {
+        pill: ['Opłacone', '#DCFCE7', '#166534'],
+        steps: [['Nowe','11:20','done'],['Oczekuje na płatność','11:21','done'],['Opłacone','11:24','done'],['W realizacji','','todo'],['Wysłane','','todo'],['Dostarczone','','todo']],
+        pay: ['Potwierdzona (IPN)', '#166534'], ship: ['Do nadania', '#FEF3C7', '#92400E'], track: '— zostanie nadany', canShip: true, noShipText: '', canRefund: true, refunded: false
+      },
+      'platnosc-nieudana': {
+        pill: ['Płatność nieudana', '#FEE2E2', '#991B1B'],
+        steps: [['Nowe','11:20','done'],['Oczekuje na płatność','11:21','done'],['Płatność nieudana','11:26','bad']],
+        pay: ['Odrzucona (IPN)', '#991B1B'], ship: ['Wstrzymana', '#F5F5F4', '#44403C'], track: '—', canShip: false, noShipText: 'Wysyłka niedostępna – zamówienie nie jest opłacone. Klient może ponowić płatność w ZEN.', canRefund: false, refunded: false
+      },
+      'anulowane': {
+        pill: ['Anulowane', '#FEE2E2', '#991B1B'],
+        steps: [['Nowe','11:20','done'],['Oczekuje na płatność','11:21','done'],['Anulowane','4 lis, 09:02','bad']],
+        pay: ['Brak płatności', '#57534E'], ship: ['Anulowana', '#F5F5F4', '#44403C'], track: '—', canShip: false, noShipText: 'Zamówienie anulowane – przesyłka nie zostanie nadana.', canRefund: false, refunded: false
+      },
+      'zwrot': {
+        pill: ['Zwrot', '#FEF3C7', '#92400E'],
+        steps: [['Nowe','11:20','done'],['Oczekuje na płatność','11:21','done'],['Opłacone','11:24','done'],['W realizacji','4 lis','done'],['Wysłane','4 lis','done'],['Dostarczone','6 lis','done'],['Zwrot','12 lis','warn']],
+        pay: ['Zwrócona (IPN)', '#92400E'], ship: ['Doręczona', '#F5F5F4', '#44403C'], track: '[NUMER PRZESYŁKI]', canShip: false, noShipText: 'Przesyłka doręczona 6 lis 2026.', canRefund: false, refunded: true
+      }
+    };
+    const c = statusMap[s] || statusMap["oplacone"];
+    return {
+      nav: items.map((it, i) => ({ label: it[0], href: it[1], badge: it[2] || '', badgeLabel: (it[2] || '') + ' do wysłania', bg: i === active ? '#C2410C' : 'transparent', color: i === active ? '#FFFFFF' : '#E7E5E4' })),
+      pillLabel: c.pill[0], pillBg: c.pill[1], pillFg: c.pill[2],
+      steps: mk(c.steps),
+      payStatus: c.pay[0], payColor: c.pay[1],
+      shipLabel: c.ship[0], shipBg: c.ship[1], shipFg: c.ship[2],
+      trackNo: c.track, canShip: c.canShip, noShip: !c.canShip, noShipText: c.noShipText,
+      canRefund: c.canRefund, refunded: c.refunded
+    };
+  }
+}
+</script>
+</body>
+</html>

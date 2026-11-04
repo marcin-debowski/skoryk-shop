@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Wynik płatności</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAFAF9}
+a{color:#1C1917;text-decoration:none}a:hover{color:#C2410C}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; background: #FAFAF9; color: #1C1917; font-family: Inter, system-ui, sans-serif; font-size: 15px;">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E7E5E4;">
+<div style="max-width: 1280px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+<a href="Main.dc.html" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.04em;">SKORYK</a>
+<ol aria-label="Kroki zamówienia" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px;">
+<li style="padding: 8px 14px; border-radius: 999px; background: #F5F5F4; color: #15803D; font-weight: 600;">✓ Koszyk</li>
+<li style="padding: 8px 14px; border-radius: 999px; background: #F5F5F4; color: #15803D; font-weight: 600;">✓ Dane i dostawa</li>
+<li style="padding: 8px 14px; border-radius: 999px; background: #F5F5F4; color: #15803D; font-weight: 600;">✓ Płatność w ZEN</li>
+<li aria-current="step" style="padding: 8px 14px; border-radius: 999px; background: #1C1917; color: #FFFFFF; font-weight: 600;">4 Potwierdzenie</li>
+</ol>
+</div>
+</header>
+
+<main style="max-width: 720px; margin: 0 auto; padding: 56px 24px 64px; display: flex; flex-direction: column; gap: 24px;">
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 20px; padding: 48px 32px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;">
+<div style="width: 72px; height: 72px; border-radius: 999px; background: {{iconBg}}; display: flex; align-items: center; justify-content: center;">
+<sc-if value="{{isSuccess}}" hint-placeholder-val="{{true}}"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></sc-if>
+<sc-if value="{{isPending}}" hint-placeholder-val="{{false}}"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></sc-if>
+<sc-if value="{{isError}}" hint-placeholder-val="{{false}}"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2.2" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"></path></svg></sc-if>
+</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px;">{{title}}</h1>
+<p style="margin: 0; color: #57534E; line-height: 1.6; max-width: 480px;">{{text}}</p>
+<span style="font-size: 14px; color: #57534E;">Numer zamówienia: <strong style="color: #1C1917;">#10482</strong></span>
+
+<sc-if value="{{isSuccess}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; padding-top: 8px;">
+<a href="AccountOrder.dc.html" style="height: 50px; padding: 0 22px; display: flex; align-items: center; border-radius: 10px; background: #C2410C; color: #FFFFFF; font-weight: 600;">Zobacz zamówienie</a>
+<a href="Main.dc.html" style="height: 50px; padding: 0 22px; display: flex; align-items: center; border-radius: 10px; border: 1px solid #1C1917; font-weight: 600;">Wróć do sklepu</a>
+</div>
+</sc-if>
+<sc-if value="{{isPending}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: center; padding-top: 8px;">
+<span style="font-size: 13px; color: #57534E;">Strona odświeży się automatycznie po otrzymaniu potwierdzenia.</span>
+<a href="Main.dc.html" style="height: 50px; padding: 0 22px; display: flex; align-items: center; border-radius: 10px; border: 1px solid #1C1917; font-weight: 600;">Wróć do sklepu</a>
+</div>
+</sc-if>
+<sc-if value="{{isError}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; padding-top: 8px;">
+<button type="button" style="height: 50px; padding: 0 22px; border: 0; border-radius: 10px; background: #C2410C; color: #FFFFFF; font: inherit; font-weight: 600;">Spróbuj ponownie w ZEN</button>
+<a href="StaticPage.dc.html" style="height: 50px; padding: 0 22px; display: flex; align-items: center; border-radius: 10px; border: 1px solid #1C1917; font-weight: 600;">Kontakt ze sklepem</a>
+</div>
+</sc-if>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
+<h2 style="margin: 0 0 4px; font-size: 16px;">Podsumowanie</h2>
+<div style="display: flex; justify-content: space-between;"><span style="color: #57534E;">Produkty (2)</span><span>248,00 zł</span></div>
+<div style="display: flex; justify-content: space-between;"><span style="color: #57534E;">Kurier Poczty Polskiej</span><span>[CENA] zł</span></div>
+<div style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid #E7E5E4;"><strong>Razem</strong><strong>[SUMA] zł</strong></div>
+<div style="display: flex; justify-content: space-between;"><span style="color: #57534E;">Płatność</span><span>ZEN</span></div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"wynik":{"editor":"enum","options":["sukces","oczekiwanie","blad"],"default":"sukces"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const w = this.props.wynik ?? 'sukces';
+    const map = {
+      sukces: ['Dziękujemy! Zamówienie opłacone', 'Płatność została potwierdzona. Wyślemy Ci e-mail z potwierdzeniem, a po nadaniu paczki numer przesyłki.', '#DCFCE7'],
+      oczekiwanie: ['Czekamy na potwierdzenie płatności', 'ZEN jeszcze nie potwierdził płatności. To zwykle trwa chwilę – nie płać ponownie.', '#FEF3C7'],
+      blad: ['Płatność nie powiodła się', 'Płatność w ZEN została odrzucona lub przerwana. Twoje zamówienie czeka – możesz spróbować zapłacić ponownie.', '#FEE2E2']
+    };
+    const m = map[w] || map.sukces;
+    return { isSuccess: w === 'sukces', isPending: w === 'oczekiwanie', isError: w === 'blad', title: m[0], text: m[1], iconBg: m[2] };
+  }
+}
+</script>
+</body>
+</html>

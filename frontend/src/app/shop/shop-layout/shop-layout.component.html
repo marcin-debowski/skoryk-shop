@@ -1,0 +1,46 @@
+<div class="top-bar">Wysyłka Pocztą Polską · Bezpieczne płatności online</div>
+
+<header class="header">
+  <div class="header__inner">
+    <a routerLink="/" class="logo">SKORYK</a>
+    <form class="search" role="search" action="/szukaj" method="get">
+      <label for="q" class="visually-hidden">Szukaj produktów</label>
+      <input id="q" name="q" type="search" placeholder="Czego szukasz?" />
+      <button type="submit">Szukaj</button>
+    </form>
+    <nav class="header__nav" aria-label="Konto i koszyk">
+      <a routerLink="/logowanie" class="header__link">Konto</a>
+      <a routerLink="/koszyk" class="header__link header__link--cart">Koszyk</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <router-outlet />
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__column">
+      <span class="footer__logo">SKORYK</span>
+      <span>[Dane firmy, NIP, adres]</span>
+    </div>
+    <div class="footer__column">
+      <strong>Zakupy</strong>
+      <a routerLink="/dostawa-i-platnosci">Dostawa i płatności</a>
+      <a routerLink="/zwroty-i-reklamacje">Zwroty i reklamacje</a>
+      <a routerLink="/sledzenie">Śledzenie przesyłki</a>
+    </div>
+    <div class="footer__column">
+      <strong>Informacje</strong>
+      <a routerLink="/regulamin">Regulamin</a>
+      <a routerLink="/polityka-prywatnosci">Polityka prywatności</a>
+      <a routerLink="/kontakt">Kontakt</a>
+    </div>
+    <div class="footer__column">
+      <strong>Konto</strong>
+      <a routerLink="/logowanie">Logowanie</a>
+      <a routerLink="/konto/zamowienia">Moje zamówienia</a>
+    </div>
+  </div>
+</footer>

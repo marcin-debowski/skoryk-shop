@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Strona główna</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAFAF9}
+a{color:#1C1917;text-decoration:none}a:hover{color:#C2410C}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; background: #FAFAF9; color: #1C1917; font-family: Inter, system-ui, sans-serif; font-size: 15px;">
+
+<div style="background: #1C1917; color: #F5F5F4; font-size: 13px; padding: 10px 16px; text-align: center;">Wysyłka Pocztą Polską · Bezpieczne płatności online</div>
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E7E5E4;">
+<div style="max-width: 1280px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px;">
+<a href="Main.dc.html" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.04em;">SKORYK</a>
+<form style="flex: 1 1 320px; display: flex;" role="search">
+<label for="q" style="position: absolute; left: -9999px;">Szukaj produktów</label>
+<input id="q" type="search" placeholder="Czego szukasz?" style="flex: 1; min-width: 0; height: 44px; padding: 0 16px; border: 1px solid #D6D3D1; border-right: 0; border-radius: 10px 0 0 10px; font: inherit; background: #FAFAF9;">
+<a href="Category.dc.html" style="height: 46px; padding: 0 20px; display: flex; align-items: center; border-radius: 0 10px 10px 0; background: #1C1917; color: #FFFFFF; font-weight: 600;">Szukaj</a>
+</form>
+<nav style="display: flex; gap: 8px; align-items: center;">
+<a href="Login.dc.html" style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 10px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Konto</a>
+<a href="Cart.dc.html" style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 10px; background: #FFEDD5;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11h11L21 7H6.2"></path><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle></svg>Koszyk <span style="background: #C2410C; color: #FFFFFF; border-radius: 999px; font-size: 12px; font-weight: 600; padding: 2px 8px;">2</span></a>
+</nav>
+</div>
+<nav aria-label="Kategorie" style="max-width: 1280px; margin: 0 auto; padding: 0 24px 14px; display: flex; flex-wrap: wrap; gap: 24px; font-weight: 500;">
+<a href="Category.dc.html">Dom i kuchnia</a><a href="Category.dc.html">Elektronika</a><a href="Category.dc.html">Odzież</a><a href="Category.dc.html">Zdrowie i uroda</a><a href="Category.dc.html">Sport</a><a href="Category.dc.html">Zabawki</a>
+</nav>
+</header>
+
+<main style="max-width: 1280px; margin: 0 auto; padding: 32px 24px 64px; display: flex; flex-direction: column; gap: 64px;">
+
+<section style="display: flex; flex-wrap: wrap; gap: 32px; align-items: stretch; background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 20px; overflow: hidden;">
+<div style="flex: 1 1 420px; padding: 56px 48px; display: flex; flex-direction: column; justify-content: center; gap: 20px; box-sizing: border-box;">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #C2410C;">Nowa kolekcja</span>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 52px; line-height: 1.05; font-weight: 700;">Wszystko, czego potrzebujesz, w jednym miejscu</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #57534E; max-width: 460px;">[Krótki opis oferty sklepu i najważniejszej korzyści dla klienta.]</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;">
+<a href="Category.dc.html" style="display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 10px; background: #C2410C; color: #FFFFFF; font-weight: 600;">Zobacz nowości</a>
+<a href="#kategorie" style="display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 10px; border: 1px solid #1C1917; font-weight: 600;">Przeglądaj kategorie</a>
+</div>
+</div>
+<div style="flex: 1 1 420px; min-height: 380px; background: repeating-linear-gradient(135deg,#EFECE8 0 14px,#E9E5E0 14px 28px); display: flex; align-items: center; justify-content: center; color: #57534E; font-size: 14px;">Zdjęcie / baner</div>
+</section>
+
+<section id="kategorie" style="display: flex; flex-direction: column; gap: 20px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px;">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px;">Kategorie</h2>
+<a href="Category.dc.html" style="font-weight: 600; color: #C2410C;">Wszystkie kategorie →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px;">
+<sc-for list="{{categories}}" as="c" hint-placeholder-count="6">
+<a href="Category.dc.html" style="display: flex; flex-direction: column; gap: 12px; padding: 14px; background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 14px;">
+<div style="aspect-ratio: 4 / 3; border-radius: 10px; background: repeating-linear-gradient(135deg,#EFECE8 0 10px,#E9E5E0 10px 20px);"></div>
+<span style="font-weight: 600;">{{c.name}}</span>
+<span style="font-size: 13px; color: #57534E;">[liczba] produktów</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px;">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px;">Nowości</h2>
+<a href="Category.dc.html" style="font-weight: 600; color: #C2410C;">Zobacz wszystkie →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px;">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="4">
+<article style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 16px; overflow: hidden;">
+<a href="Product.dc.html" style="position: relative; aspect-ratio: 1 / 1; background: repeating-linear-gradient(135deg,#EFECE8 0 12px,#E9E5E0 12px 24px); display: flex; align-items: center; justify-content: center; color: #57534E; font-size: 13px;">Zdjęcie produktu
+<sc-if value="{{p.isNew}}" hint-placeholder-val="{{true}}"><span style="position: absolute; top: 12px; left: 12px; background: #1C1917; color: #FFFFFF; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;">Nowość</span></sc-if>
+</a>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1;">
+<span style="font-size: 12px; color: #57534E; text-transform: uppercase; letter-spacing: 0.06em;">{{p.cat}}</span>
+<a href="Product.dc.html" style="font-weight: 600; line-height: 1.35;">{{p.name}}</a>
+<div style="display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 10px;">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700;">{{p.price}}</span>
+<button type="button" aria-label="Dodaj do koszyka" style="width: 44px; height: 44px; border-radius: 10px; border: 0; background: #1C1917; color: #FFFFFF; display: flex; align-items: center; justify-content: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+<div style="display: flex; gap: 16px; align-items: flex-start; padding: 24px; background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 16px;">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3 10h18"></path></svg>
+<div><strong style="display: block; margin-bottom: 4px;">Płatności online</strong><span style="color: #57534E; font-size: 14px;">Bezpieczne płatności online przez ZEN</span></div>
+</div>
+<div style="display: flex; gap: 16px; align-items: flex-start; padding: 24px; background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 16px;">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="1.8" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7"></path><circle cx="7" cy="18" r="1.6"></circle><circle cx="17" cy="18" r="1.6"></circle></svg>
+<div><strong style="display: block; margin-bottom: 4px;">Wysyłka Pocztą Polską</strong><span style="color: #57534E; font-size: 14px;">Kurier, odbiór w punkcie lub paczka pocztowa</span></div>
+</div>
+<div style="display: flex; gap: 16px; align-items: flex-start; padding: 24px; background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 16px;">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="1.8" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"></path></svg>
+<div><strong style="display: block; margin-bottom: 4px;">14 dni na zwrot</strong><span style="color: #57534E; font-size: 14px;">Zgodnie z regulaminem sklepu</span></div>
+</div>
+</section>
+</main>
+
+<footer style="background: #1C1917; color: #D6D3D1;">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; font-size: 14px;">
+<div style="display: flex; flex-direction: column; gap: 10px;"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; color: #FFFFFF;">SKORYK</span><span>[Dane firmy, NIP, adres]</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px;"><strong style="color: #FFFFFF;">Zakupy</strong><a href="StaticPage.dc.html" style="color: #D6D3D1;">Dostawa i płatności</a><a href="StaticPage.dc.html" style="color: #D6D3D1;">Zwroty i reklamacje</a><a href="Tracking.dc.html" style="color: #D6D3D1;">Śledzenie przesyłki</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px;"><strong style="color: #FFFFFF;">Informacje</strong><a href="StaticPage.dc.html" style="color: #D6D3D1;">Regulamin</a><a href="StaticPage.dc.html" style="color: #D6D3D1;">Polityka prywatności</a><a href="StaticPage.dc.html" style="color: #D6D3D1;">Kontakt</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px;"><strong style="color: #FFFFFF;">Konto</strong><a href="Login.dc.html" style="color: #D6D3D1;">Logowanie</a><a href="AccountOrders.dc.html" style="color: #D6D3D1;">Moje zamówienia</a></div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      categories: [
+        { name: 'Dom i kuchnia' }, { name: 'Elektronika' }, { name: 'Odzież' },
+        { name: 'Zdrowie i uroda' }, { name: 'Sport' }, { name: 'Zabawki' }
+      ],
+      products: [
+        { name: 'Kubek ceramiczny 350 ml', cat: 'Dom i kuchnia', price: '49,00 zł', isNew: true },
+        { name: 'Słuchawki bezprzewodowe', cat: 'Elektronika', price: '199,00 zł', isNew: false },
+        { name: 'Bluza bawełniana z kapturem', cat: 'Odzież', price: '149,00 zł', isNew: false },
+        { name: 'Butelka termiczna 750 ml', cat: 'Sport', price: '79,00 zł', isNew: false }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
