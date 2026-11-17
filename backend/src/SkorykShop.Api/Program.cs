@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using SkorykShop.Api.Data;
+using SkorykShop.Api.Modules.Catalog;
 using SkorykShop.Api.Modules.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -75,6 +76,7 @@ app.MapGet("/api/health", async (AppDbContext db, CancellationToken cancellation
         : Results.Json(new { status = "database_unavailable" }, statusCode: StatusCodes.Status503ServiceUnavailable));
 
 app.MapAdminAuthEndpoints();
+app.MapAdminCategoryEndpoints();
 
 await DatabaseInitializer.InitializeAsync(app.Services, app.Environment, app.Configuration);
 

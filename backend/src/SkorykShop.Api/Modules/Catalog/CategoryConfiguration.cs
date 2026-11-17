@@ -7,11 +7,11 @@ public class CategoryConfiguration : IEntityTypeConfiguration<Category>
 {
     public void Configure(EntityTypeBuilder<Category> builder)
     {
-        builder.Property(c => c.Name).HasMaxLength(100);
-        builder.Property(c => c.Slug).HasMaxLength(120);
-        builder.Property(c => c.Description).HasMaxLength(2000);
-        builder.Property(c => c.SeoTitle).HasMaxLength(70);
-        builder.Property(c => c.SeoDescription).HasMaxLength(160);
+        builder.Property(c => c.Name).HasMaxLength(Category.NameMaxLength);
+        builder.Property(c => c.Slug).HasMaxLength(Category.SlugMaxLength);
+        builder.Property(c => c.Description).HasMaxLength(Category.DescriptionMaxLength);
+        builder.Property(c => c.SeoTitle).HasMaxLength(Category.SeoTitleMaxLength);
+        builder.Property(c => c.SeoDescription).HasMaxLength(Category.SeoDescriptionMaxLength);
 
         builder.HasIndex(c => c.Slug).IsUnique();
     }
