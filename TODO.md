@@ -14,10 +14,10 @@ Zakres v1 i zasady są w `CLAUDE.md`, a widoki w `design/README.md`.
 ## Etap 2: katalog w panelu admina
 ### 2.1 Kategorie (płaska lista, bez podkategorii)
 - [x] Encja `Category`, konfiguracja i migracja `AddCategories`
-- [ ] Endpointy `/api/admin/categories`: lista, dodawanie, edycja, usuwanie
-- [ ] Zmiana kolejności (`SortOrder`)
-- [ ] Walidacja: wymagana nazwa, unikalny slug
-- [ ] Testy endpointów
+- [x] Endpointy `/api/admin/categories`: lista, dodawanie, edycja, usuwanie
+- [x] Zmiana kolejności (`SortOrder`)
+- [x] Walidacja: wymagana nazwa, unikalny slug
+- [x] Testy endpointów
 - [ ] Frontend: usługa `CategoriesService`
 - [ ] Frontend: ekran listy i formularz edycji
 
