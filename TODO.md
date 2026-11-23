@@ -19,7 +19,7 @@ Zakres v1 i zasady są w `CLAUDE.md`, a widoki w `design/README.md`.
 - [x] Walidacja: wymagana nazwa, unikalny slug
 - [x] Testy endpointów
 - [x] Frontend: usługa `AdminCategoriesService`
-- [ ] Frontend: ekran listy i formularz edycji
+- [x] Frontend: ekran listy i formularz edycji
 
 ### 2.2 Produkty
 - [ ] Encja `Product`, relacja wiele-do-wielu z kategoriami, migracja

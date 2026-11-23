@@ -1,0 +1,141 @@
+<header class="page-header">
+  <div>
+    <h1>Kategorie</h1>
+    <p>Kolejność z listy obowiązuje w menu sklepu.</p>
+  </div>
+  <button
+    type="button"
+    class="button button--primary"
+    (click)="startNew()"
+    [attr.aria-expanded]="editing() === 'new'"
+  >
+    + Nowa kategoria
+  </button>
+</header>
+
+<div class="layout">
+  <section class="card" aria-label="Lista kategorii">
+    @if (listError(); as error) {
+      <div class="alert" role="alert">{{ error }}</div>
+    }
+
+    @if (loading()) {
+      <p class="muted">Wczytywanie…</p>
+    } @else {
+      <ol class="list">
+        @for (category of categories(); track category.id; let i = $index, first = $first, last = $last) {
+          <li class="list__item" [class.list__item--selected]="category.id === selectedId()">
+            <button type="button" class="list__name" (click)="edit(category)">
+              {{ category.name }}
+              @if (!category.isVisible) {
+                <span class="badge">ukryta</span>
+              }
+            </button>
+            <button
+              type="button"
+              class="icon-button"
+              (click)="move(i, -1)"
+              [disabled]="first"
+              [attr.aria-label]="'Przesuń wyżej: ' + category.name"
+            >
+              ↑
+            </button>
+            <button
+              type="button"
+              class="icon-button"
+              (click)="move(i, 1)"
+              [disabled]="last"
+              [attr.aria-label]="'Przesuń niżej: ' + category.name"
+            >
+              ↓
+            </button>
+          </li>
+        } @empty {
+          <li class="muted">Nie ma jeszcze kategorii.</li>
+        }
+      </ol>
+    }
+  </section>
+
+  <section class="card">
+    @if (editing() === null) {
+      <p class="muted">Wybierz kategorię z listy albo dodaj nową.</p>
+    } @else {
+      <form class="form" [formGroup]="form" (ngSubmit)="save()">
+        <h2>{{ formTitle() }}</h2>
+
+        <label class="field">
+          Nazwa
+          <input formControlName="name" />
+          @if (errorFor('name'); as error) {
+            <span class="field__error">{{ error }}</span>
+          }
+        </label>
+
+        <label class="field">
+          Adres (slug)
+          <input formControlName="slug" (input)="markSlugEdited()" />
+          <span class="field__hint">/kategoria/{{ form.controls.slug.value || '…' }}</span>
+          @if (errorFor('slug'); as error) {
+            <span class="field__error">{{ error }}</span>
+          }
+        </label>
+
+        <label class="field">
+          Opis
+          <textarea formControlName="description" rows="4"></textarea>
+          @if (errorFor('description'); as error) {
+            <span class="field__error">{{ error }}</span>
+          }
+        </label>
+
+        <fieldset class="form__group">
+          <legend>SEO</legend>
+          <label class="field">
+            Meta title
+            <input formControlName="seoTitle" />
+            <span class="field__hint">{{ form.controls.seoTitle.value.length }}/70</span>
+            @if (errorFor('seoTitle'); as error) {
+              <span class="field__error">{{ error }}</span>
+            }
+          </label>
+          <label class="field">
+            Meta description
+            <textarea formControlName="seoDescription" rows="2"></textarea>
+            <span class="field__hint">{{ form.controls.seoDescription.value.length }}/160</span>
+            @if (errorFor('seoDescription'); as error) {
+              <span class="field__error">{{ error }}</span>
+            }
+          </label>
+        </fieldset>
+
+        <div class="form__row">
+          <label class="checkbox">
+            <input type="checkbox" formControlName="isVisible" />
+            Widoczna w sklepie
+          </label>
+          @if (saved()) {
+            <p class="notice" role="status">Zapisano.</p>
+          }
+        </div>
+
+        @if (formError(); as error) {
+          <div class="alert" role="alert">{{ error }}</div>
+        }
+        <div class="form__actions">
+          @if (editing() !== 'new') {
+            <button type="button" class="button button--danger" (click)="remove()" [disabled]="saving()">
+              {{ confirmingDelete() ? 'Kliknij ponownie, aby usunąć' : 'Usuń kategorię' }}
+            </button>
+          }
+          <button type="button" class="button button--secondary" (click)="cancel()" [disabled]="saving()">
+            Anuluj
+          </button>
+          <button type="submit" class="button button--primary" [disabled]="saving()">
+            {{ editing() === 'new' ? 'Dodaj kategorię' : 'Zapisz zmiany' }}
+          </button>
+        </div>
+      </form>
+    }
+  </section>
+</div>

@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 
+import { AdminCategoriesComponent } from './categories/admin-categories.component';
 import { AdminLayoutComponent } from './admin-layout/admin-layout.component';
 import { AdminLoginComponent } from './admin-login/admin-login.component';
 import { AdminPlaceholderComponent } from './admin-placeholder/admin-placeholder.component';
@@ -22,7 +23,7 @@ export const adminRoutes: Routes = [
       section('', 'Dashboard'),
       section('zamowienia', 'Zamówienia'),
       section('produkty', 'Produkty'),
-      section('kategorie', 'Kategorie'),
+      { path: 'kategorie', component: AdminCategoriesComponent, title: 'Kategorie | Panel SKORYK' },
       section('wysylka', 'Ustawienia wysyłki'),
       section('platnosci', 'Ustawienia płatności'),
       { path: '**', redirectTo: '' },
