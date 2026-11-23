@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
-import { catchError, map, Observable, of, tap } from 'rxjs';
+import { catchError, finalize, map, Observable, of, tap } from 'rxjs';
 
 export interface AdminUser {
   email: string;
@@ -19,7 +19,9 @@ export class AdminAuthService {
   }
 
   logout(): Observable<void> {
-    return this.http.post<void>('/api/admin/auth/logout', null).pipe(tap(() => this.admin.set(null)));
+    return this.http
+      .post<void>('/api/admin/auth/logout', null)
+      .pipe(finalize(() => this.admin.set(null)));
   }
 
   isLoggedIn(): Observable<boolean> {

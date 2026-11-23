@@ -28,6 +28,7 @@ export class AdminLayoutComponent {
   }
 
   protected logout(): void {
-    this.auth.logout().subscribe(() => this.router.navigateByUrl('/admin/logowanie'));
+    const goToLogin = () => this.router.navigateByUrl('/admin/logowanie');
+    this.auth.logout().subscribe({ next: goToLogin, error: goToLogin });
   }
 }

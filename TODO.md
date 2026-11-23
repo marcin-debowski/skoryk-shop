@@ -8,7 +8,7 @@ Zakres v1 i zasady są w `CLAUDE.md`, a widoki w `design/README.md`.
 - [x] Frontend: Angular z SSR dla sklepu, panel tylko po stronie klienta
 - [x] Layouty sklepu i panelu, logowanie admina, strona 404
 - [x] Testy backendu i frontendu, pierwszy commit
-- [ ] `logout()` w panelu: wracać na logowanie także przy błędzie API
+- [x] `logout()` w panelu: wracać na logowanie także przy błędzie API
 - [ ] Ręczne sprawdzenie ekranów w przeglądarce (Playwright MCP)
 
 ## Etap 2: katalog w panelu admina
