@@ -18,7 +18,7 @@ Zakres v1 i zasady są w `CLAUDE.md`, a widoki w `design/README.md`.
 - [x] Zmiana kolejności (`SortOrder`)
 - [x] Walidacja: wymagana nazwa, unikalny slug
 - [x] Testy endpointów
-- [ ] Frontend: usługa `CategoriesService`
+- [x] Frontend: usługa `AdminCategoriesService`
 - [ ] Frontend: ekran listy i formularz edycji
 
 ### 2.2 Produkty
