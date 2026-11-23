@@ -22,7 +22,7 @@ Zakres v1 i zasady są w `CLAUDE.md`, a widoki w `design/README.md`.
 - [x] Frontend: ekran listy i formularz edycji
 
 ### 2.2 Produkty
-- [ ] Encja `Product`, relacja wiele-do-wielu z kategoriami, migracja
+- [x] Encja `Product`, relacja wiele-do-wielu z kategoriami, migracja
 - [ ] Blokada usunięcia kategorii z przypisanymi produktami
 - [ ] Usuwanie produktu z zamówieniami jako archiwizacja
 - [ ] Endpointy: lista z wyszukiwaniem, filtrami i paginacją, CRUD
