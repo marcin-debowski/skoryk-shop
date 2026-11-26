@@ -88,13 +88,21 @@ public static partial class AdminCategoryEndpoints
             return Results.Ok(ToResponse(category));
         });
 
-        // Blokadę usuwania kategorii z produktami dodamy razem z produktami (krok 2.2).
         group.MapDelete("/{id:guid}", async (Guid id, AppDbContext db) =>
         {
             var category = await db.Categories.FindAsync(id);
             if (category is null)
             {
                 return Results.NotFound();
+            }
+
+            var productCount = await db.Products.CountAsync(p => p.Categories.Any(c => c.Id == id));
+            if (productCount > 0)
+            {
+                return Results.Problem(
+                    statusCode: StatusCodes.Status409Conflict,
+                    title: "Kategoria ma przypisane produkty.",
+                    detail: $"Kategoria ma przypisane produkty ({productCount}). Najpierw usuń je z tej kategorii.");
             }
 
             db.Categories.Remove(category);

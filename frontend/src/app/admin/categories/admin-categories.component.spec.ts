@@ -109,6 +109,20 @@ describe('AdminCategoriesComponent', () => {
     expect(page.querySelectorAll('.list__name').length).toBe(1);
   });
 
+  it('shows why a category cannot be deleted', () => {
+    click('Kubki');
+    click('Usuń kategorię');
+    click('Kliknij ponownie, aby usunąć');
+    http.expectOne('/api/admin/categories/1').flush(
+      { detail: 'Kategoria ma przypisane produkty (3). Najpierw usuń je z tej kategorii.' },
+      { status: 409, statusText: 'Conflict' },
+    );
+    fixture.detectChanges();
+
+    expect(page.querySelector('[role="alert"]')?.textContent).toContain('przypisane produkty (3)');
+    expect(page.querySelectorAll('.list__name').length).toBe(2);
+  });
+
   function click(text: string): void {
     const button = [...page.querySelectorAll('button')].find((b) => b.textContent?.trim().startsWith(text));
     button!.click();

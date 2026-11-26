@@ -1,6 +1,10 @@
 using System.Net;
 using System.Net.Http.Json;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.DependencyInjection;
+using SkorykShop.Api.Data;
+using SkorykShop.Api.Modules.Catalog;
 using static SkorykShop.Api.Modules.Catalog.AdminCategoryEndpoints;
 
 namespace SkorykShop.Api.Tests;
@@ -174,6 +178,30 @@ public class AdminCategoryTests(ApiFactory factory) : IClassFixture<ApiFactory>
         Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
         var afterDelete = await client.GetAsync($"{Url}/{category.Id}");
         Assert.Equal(HttpStatusCode.NotFound, afterDelete.StatusCode);
+    }
+
+    [Fact]
+    public async Task Delete_CategoryWithProducts_ReturnsConflict()
+    {
+        var client = await factory.CreateAdminClientAsync();
+        var category = await CreateAsync(client);
+        await using (var scope = factory.Services.CreateAsyncScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            var suffix = Guid.NewGuid().ToString("N")[..8];
+            var product = new Product { Name = "Kubek", Slug = $"kubek-{suffix}", Sku = $"SKU-{suffix}" };
+            product.Categories.Add(await db.Categories.FindAsync(category.Id) ?? throw new InvalidOperationException());
+            db.Products.Add(product);
+            await db.SaveChangesAsync();
+        }
+
+        var response = await client.DeleteAsync($"{Url}/{category.Id}");
+
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+        var problem = await response.Content.ReadFromJsonAsync<ProblemDetails>();
+        Assert.Contains("(1)", problem!.Detail);
+        var stillThere = await client.GetAsync($"{Url}/{category.Id}");
+        Assert.Equal(HttpStatusCode.OK, stillThere.StatusCode);
     }
 
     [Fact]

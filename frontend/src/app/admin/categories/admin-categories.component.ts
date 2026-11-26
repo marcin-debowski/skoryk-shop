@@ -152,10 +152,14 @@ export class AdminCategoriesComponent {
         this.editing.set(null);
         this.saving.set(false);
       },
-      error: () => {
+      error: (error: HttpErrorResponse) => {
         this.saving.set(false);
         this.confirmingDelete.set(false);
-        this.formError.set('Nie udało się usunąć kategorii.');
+        this.formError.set(
+          error.status === 409 && error.error?.detail
+            ? error.error.detail
+            : 'Nie udało się usunąć kategorii.',
+        );
       },
     });
   }
