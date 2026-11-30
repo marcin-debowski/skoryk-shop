@@ -90,6 +90,7 @@ app.MapAdminAuthEndpoints();
 app.MapAdminCategoryEndpoints();
 app.MapAdminProductEndpoints();
 app.MapAdminImageEndpoints();
+app.MapAdminProductBulkEndpoints();
 
 await DatabaseInitializer.InitializeAsync(app.Services, app.Environment, app.Configuration);
 

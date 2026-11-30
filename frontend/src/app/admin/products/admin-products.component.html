@@ -39,11 +39,67 @@
 @if (error(); as error) {
   <div class="alert" role="alert">{{ error }}</div>
 }
+@if (bulkNotice(); as notice) {
+  <p class="notice bulk-notice" role="status">{{ notice }}</p>
+}
+
+@if (selectedIds().length > 0) {
+  <div class="bulk" role="region" aria-label="Akcje na zaznaczonych produktach">
+    <div class="bulk__bar">
+      <strong>Zaznaczono {{ selectedIds().length }}</strong>
+      <button type="button" class="button button--secondary button--small" (click)="openBulkPanel('status')" [attr.aria-expanded]="bulkPanel() === 'status'">
+        Zmień status
+      </button>
+      <button type="button" class="button button--secondary button--small" (click)="openBulkPanel('categories')" [attr.aria-expanded]="bulkPanel() === 'categories'">
+        Przypisz kategorie
+      </button>
+      <button type="button" class="button button--danger button--small" (click)="bulkDelete()" [disabled]="bulkBusy()">
+        {{ confirmingBulkDelete() ? 'Kliknij ponownie, aby usunąć' : 'Usuń' }}
+      </button>
+    </div>
+    @if (bulkPanel() === 'status') {
+      <div class="bulk__panel">
+        <label>
+          <span class="visually-hidden">Nowy status</span>
+          <select [value]="bulkStatus()" (change)="bulkStatus.set($any($event.target).value)">
+            @for (status of statuses; track status) {
+              <option [value]="status">{{ statusLabels[status] }}</option>
+            }
+          </select>
+        </label>
+        <button type="button" class="button button--dark button--small" (click)="applyBulkStatus()" [disabled]="bulkBusy()">Zastosuj</button>
+      </div>
+    }
+    @if (bulkPanel() === 'categories') {
+      <div class="bulk__panel">
+        <label>
+          <span class="visually-hidden">Kategoria do przypisania</span>
+          <select [value]="bulkCategoryId()" (change)="bulkCategoryId.set($any($event.target).value)">
+            <option value="">Wybierz kategorię…</option>
+            @for (category of categories(); track category.id) {
+              <option [value]="category.id">{{ category.name }}</option>
+            }
+          </select>
+        </label>
+        <button type="button" class="button button--dark button--small" (click)="applyBulkCategory()" [disabled]="bulkBusy() || !bulkCategoryId()">
+          Przypisz
+        </button>
+        <span class="muted">Dotychczasowe kategorie produktów zostają.</span>
+      </div>
+    }
+  </div>
+}
 
 <section class="table-card" aria-label="Lista produktów" [attr.aria-busy]="loading()">
   <table>
     <thead>
       <tr>
+        <th class="select">
+          <label>
+            <span class="visually-hidden">Zaznacz wszystkie na stronie</span>
+            <input type="checkbox" [checked]="allSelected()" (change)="toggleAll()" />
+          </label>
+        </th>
         <th>Produkt</th>
         <th>SKU</th>
         <th>Kategorie</th>
@@ -54,7 +110,13 @@
     </thead>
     <tbody>
       @for (product of result()?.items; track product.id) {
-        <tr>
+        <tr [class.selected]="selectedIds().includes(product.id)">
+          <td class="select">
+            <label>
+              <span class="visually-hidden">Zaznacz {{ product.name }}</span>
+              <input type="checkbox" [checked]="selectedIds().includes(product.id)" (change)="toggle(product.id)" />
+            </label>
+          </td>
           <td>
             <div class="product">
               @if (product.imageUrl) {
@@ -86,7 +148,7 @@
         </tr>
       } @empty {
         <tr>
-          <td colspan="6" class="muted empty">
+          <td colspan="7" class="muted empty">
             {{ loading() ? 'Wczytywanie…' : 'Brak produktów spełniających kryteria.' }}
           </td>
         </tr>

@@ -54,6 +54,50 @@ describe('AdminProductsComponent', () => {
     req.flush(result([], 25));
   });
 
+  it('changes the status of selected products and reports skipped ones', () => {
+    checkbox('Zaznacz wszystkie na stronie').click();
+    fixture.detectChanges();
+    expect(page.textContent).toContain('Zaznaczono 2');
+
+    button('Zmień status').click();
+    fixture.detectChanges();
+    button('Zastosuj').click();
+    fixture.detectChanges();
+
+    const req = http.expectOne('/api/admin/products/bulk');
+    expect(req.request.body).toEqual({ productIds: ['1', '2'], action: 'Status', status: 'Active' });
+    req.flush({ updated: 1, skipped: ['Talerz'] });
+    productsRequest().flush(result([], 0));
+    fixture.detectChanges();
+
+    expect(page.querySelector('[role="status"]')?.textContent).toContain('Pominięto (brak ceny lub danych producenta): Talerz');
+    expect(page.textContent).not.toContain('Zaznaczono');
+  });
+
+  it('asks for confirmation before deleting selected products', () => {
+    checkbox('Zaznacz Kubek').click();
+    fixture.detectChanges();
+
+    button('Usuń').click();
+    fixture.detectChanges();
+    http.expectNone('/api/admin/products/bulk');
+
+    button('Kliknij ponownie, aby usunąć').click();
+    const req = http.expectOne('/api/admin/products/bulk');
+    expect(req.request.body).toEqual({ productIds: ['1'], action: 'Delete' });
+    req.flush({ updated: 1, skipped: [] });
+    productsRequest().flush(result([], 0));
+  });
+
+  function checkbox(label: string): HTMLInputElement {
+    const labelElement = [...page.querySelectorAll('label')].find((l) => l.textContent?.trim() === label);
+    return labelElement!.querySelector('input')!;
+  }
+
+  function button(text: string): HTMLButtonElement {
+    return [...page.querySelectorAll('button')].find((b) => b.textContent?.trim().startsWith(text))!;
+  }
+
   function productsRequest(): TestRequest {
     return http.expectOne((r) => r.url === '/api/admin/products');
   }

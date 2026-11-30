@@ -347,6 +347,13 @@ public static class AdminProductEndpoints
         return errors;
     }
 
+    /// <summary>Czy zapisany produkt ma wszystko, czego wymaga status „Aktywny” (cena i dane producenta).</summary>
+    internal static bool CanBeActive(Product product) =>
+        product.PriceGross > 0
+        && !string.IsNullOrWhiteSpace(product.ManufacturerName)
+        && !string.IsNullOrWhiteSpace(product.ManufacturerAddress)
+        && !string.IsNullOrWhiteSpace(product.ManufacturerContact);
+
     private static void AddPositiveError(Dictionary<string, string[]> errors, string field, int? value)
     {
         if (value <= 0)

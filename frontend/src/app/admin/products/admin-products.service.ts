@@ -76,6 +76,17 @@ export interface Product extends ProductRequest {
   updatedAt: string;
 }
 
+export type BulkRequest =
+  | { productIds: string[]; action: 'Status'; status: ProductStatus }
+  | { productIds: string[]; action: 'AddCategories'; categoryIds: string[] }
+  | { productIds: string[]; action: 'Delete' };
+
+export interface BulkResult {
+  updated: number;
+  /** Nazwy produktów, których nie dało się aktywować (brak ceny albo danych GPSR). */
+  skipped: string[];
+}
+
 @Injectable({ providedIn: 'root' })
 export class AdminProductsService {
   private readonly http = inject(HttpClient);
@@ -105,6 +116,10 @@ export class AdminProductsService {
 
   delete(id: string): Observable<void> {
     return this.http.delete<void>(`${this.url}/${id}`);
+  }
+
+  bulk(request: BulkRequest): Observable<BulkResult> {
+    return this.http.post<BulkResult>(`${this.url}/bulk`, request);
   }
 
   /** Wysyła jedno zdjęcie i zwraca aktualną listę zdjęć produktu. */

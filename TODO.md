@@ -35,8 +35,8 @@ Zakres v1 i zasady są w `CLAUDE.md`, a widoki w `design/README.md`.
 - [ ] Zmniejszanie zdjęć i miniatury (teraz zapisujemy oryginał)
 
 ### 2.4 Akcje masowe
-- [ ] Zmiana statusu, przypisanie kategorii, usuwanie
-- [ ] Frontend: zaznaczanie i pasek akcji
+- [x] Zmiana statusu, przypisanie kategorii, usuwanie
+- [x] Frontend: zaznaczanie i pasek akcji
 
 ## Etap 3: sklep
 - [ ] Strona główna: kategorie i nowości
