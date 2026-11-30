@@ -3,9 +3,9 @@
 <header class="header">
   <div class="header__inner">
     <a routerLink="/" class="logo">SKORYK</a>
-    <form class="search" role="search" action="/szukaj" method="get">
+    <form class="search" role="search" action="/szukaj" method="get" (submit)="search($event)">
       <label for="q" class="visually-hidden">Szukaj produktów</label>
-      <input id="q" name="q" type="search" placeholder="Czego szukasz?" />
+      <input id="q" name="q" type="search" placeholder="Czego szukasz?" [value]="searchQuery()" />
       <button type="submit">Szukaj</button>
     </form>
     <nav class="header__nav" aria-label="Konto i koszyk">
@@ -13,6 +13,13 @@
       <a routerLink="/koszyk" class="header__link header__link--cart">Koszyk</a>
     </nav>
   </div>
+  @if (categories().length > 0) {
+    <nav class="categories" aria-label="Kategorie">
+      @for (category of categories(); track category.id) {
+        <a [routerLink]="['/kategoria', category.slug]" routerLinkActive="active" ariaCurrentWhenActive="page">{{ category.name }}</a>
+      }
+    </nav>
+  }
 </header>
 
 <main>

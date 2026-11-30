@@ -1,0 +1,155 @@
+@if (notFound()) {
+  <app-not-found-page />
+} @else {
+  <div class="page">
+    @if (mode === 'category' && category(); as category) {
+      <header class="intro">
+        <nav aria-label="Ścieżka" class="breadcrumb">
+          <a routerLink="/">Strona główna</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{{ category.name }}</span>
+        </nav>
+        <h1>{{ category.name }}</h1>
+        @if (category.description) {
+          <p class="intro__description">{{ category.description }}</p>
+        }
+        @if (result(); as result) {
+          <span class="intro__count">{{ productCount(result.totalCount) }}</span>
+        }
+      </header>
+    } @else if (mode === 'search') {
+      <header class="intro">
+        <h1>{{ filters().q ? 'Wyniki wyszukiwania: „' + filters().q + '”' : 'Wyszukiwanie' }}</h1>
+        @if (result(); as result) {
+          <span class="intro__count">{{ productCount(result.totalCount) }}</span>
+        }
+      </header>
+    } @else {
+      <header class="intro">
+        <nav aria-label="Ścieżka" class="breadcrumb">
+          <a routerLink="/">Strona główna</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Wszystkie produkty</span>
+        </nav>
+        <h1>Wszystkie produkty</h1>
+        @if (result(); as result) {
+          <span class="intro__count">{{ productCount(result.totalCount) }}</span>
+        }
+      </header>
+    }
+
+    <div class="layout">
+      <details class="filters" open>
+        <summary>Filtry</summary>
+        <form class="filters__form" (submit)="applyFilters($event)">
+          <fieldset>
+            <legend>Cena (zł)</legend>
+            <div class="filters__price">
+              <label for="priceMin" class="visually-hidden">Cena od</label>
+              <input id="priceMin" inputmode="decimal" placeholder="od" [value]="priceMinInput()" (input)="priceMinInput.set(inputValue($event))" />
+              <span aria-hidden="true">–</span>
+              <label for="priceMax" class="visually-hidden">Cena do</label>
+              <input id="priceMax" inputmode="decimal" placeholder="do" [value]="priceMaxInput()" (input)="priceMaxInput.set(inputValue($event))" />
+            </div>
+          </fieldset>
+          <label class="checkbox">
+            <input type="checkbox" [checked]="inStockInput()" (change)="inStockInput.set($any($event.target).checked)" />
+            Tylko dostępne
+          </label>
+          <div class="filters__actions">
+            <button type="submit" class="button button--dark">Zastosuj</button>
+            <button type="button" class="button button--secondary" (click)="clearFilters()">Wyczyść</button>
+          </div>
+        </form>
+      </details>
+
+      <section class="results" aria-label="Produkty">
+        <div class="toolbar">
+          <div class="chips">
+            @if (filters().priceMin !== null) {
+              <span class="chip">
+                Cena od {{ formatAmount(filters().priceMin!) }} zł
+                <button type="button" (click)="removeFilter('priceMin')" aria-label="Usuń filtr ceny od">×</button>
+              </span>
+            }
+            @if (filters().priceMax !== null) {
+              <span class="chip">
+                Cena do {{ formatAmount(filters().priceMax!) }} zł
+                <button type="button" (click)="removeFilter('priceMax')" aria-label="Usuń filtr ceny do">×</button>
+              </span>
+            }
+            @if (filters().inStock) {
+              <span class="chip">
+                Tylko dostępne
+                <button type="button" (click)="removeFilter('inStock')" aria-label="Usuń filtr Tylko dostępne">×</button>
+              </span>
+            }
+          </div>
+          <label class="sort">
+            Sortuj:
+            <select (change)="changeSort($event)">
+              @for (sort of sorts; track sort.value) {
+                <option [value]="sort.value" [selected]="sort.value === filters().sort">{{ sort.label }}</option>
+              }
+            </select>
+          </label>
+        </div>
+
+        @if (error()) {
+          <div class="alert" role="alert">Nie udało się wczytać produktów. Odśwież stronę.</div>
+        } @else if (result(); as result) {
+          @if (result.items.length > 0) {
+            <div class="products">
+              @for (product of result.items; track product.id) {
+                <app-product-card [product]="product" />
+              }
+            </div>
+
+            @if (totalPages() > 1) {
+              <nav aria-label="Paginacja" class="pagination">
+                @if (result.page > 1) {
+                  <a [routerLink]="[]" [queryParams]="pageParams(result.page - 1)" aria-label="Poprzednia strona">‹</a>
+                }
+                @for (page of pages(); track page) {
+                  <a
+                    [routerLink]="[]"
+                    [queryParams]="pageParams(page)"
+                    [attr.aria-current]="page === result.page ? 'page' : null"
+                    [class.current]="page === result.page"
+                  >
+                    {{ page }}
+                  </a>
+                }
+                @if (result.page < totalPages()) {
+                  <a [routerLink]="[]" [queryParams]="pageParams(result.page + 1)" aria-label="Następna strona">›</a>
+                }
+              </nav>
+            }
+          } @else {
+            <div class="empty">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A8A29E" stroke-width="1.5" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-4-4"></path>
+              </svg>
+              @if (mode === 'search') {
+                <h2>Brak wyników wyszukiwania</h2>
+                <p>Nie znaleźliśmy produktów pasujących do frazy. Sprawdź pisownię lub użyj innych słów.</p>
+              } @else {
+                <h2>{{ mode === 'category' ? 'Brak produktów w tej kategorii' : 'Brak produktów' }}</h2>
+                <p>Nie ma jeszcze produktów spełniających wybrane filtry.</p>
+              }
+              <div class="empty__actions">
+                @if (hasFilters()) {
+                  <button type="button" class="button button--outline" (click)="clearFilters()">Wyczyść filtry</button>
+                }
+                <a routerLink="/" class="button button--primary">Wróć na stronę główną</a>
+              </div>
+            </div>
+          }
+        } @else {
+          <p class="muted">Wczytywanie…</p>
+        }
+      </section>
+    </div>
+  </div>
+}

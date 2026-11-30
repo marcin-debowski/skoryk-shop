@@ -39,16 +39,19 @@ Zakres v1 i zasady są w `CLAUDE.md`, a widoki w `design/README.md`.
 - [x] Frontend: zaznaczanie i pasek akcji
 
 ## Etap 3: sklep
-- [ ] Strona główna: kategorie i nowości
-- [ ] Lista produktów: filtry (cena, dostępność), sortowanie, paginacja
-- [ ] Wyszukiwarka
-- [ ] Karta produktu: galeria, dostępność, GPSR, dostawa i zwroty
-- [ ] Strony statyczne (tabela `Pages`)
-- [ ] SSR: pobieranie danych z API na serwerze, przekazywanie `/api` na produkcji
-- [ ] SEO: meta tagi, sitemap
+- [x] Strona główna: kategorie i nowości
+- [x] Lista produktów: filtry (cena, dostępność), sortowanie, paginacja
+- [x] Wyszukiwarka
+- [x] Karta produktu: galeria, dostępność, GPSR, dostawa i zwroty
+- [x] Strony statyczne (tabela `Pages`)
+- [x] SSR: pobieranie danych z API na serwerze, przekazywanie `/api` na produkcji
+- [x] SEO: meta tagi, sitemap
+- [ ] Edycja stron informacyjnych w panelu (teraz treść startowa z `DefaultPages`)
+- [ ] Ceny dostawy i czas wysyłki na karcie produktu (po ustawieniach wysyłki, etap 6)
 
 ## Etap 4: koszyk i konta klientów
 - [ ] Koszyk w bazie (gość przez ciasteczko, przypisanie po zalogowaniu)
+- [ ] Włączyć „Dodaj do koszyka” na karcie produktu i dodać przycisk na kartach w listach
 - [ ] Checkout: dane, dostawa, zgody
 - [ ] Zmniejszanie stanu przy zamówieniu i zwrot przy nieudanej płatności
 - [ ] Rejestracja, logowanie, reset hasła klienta

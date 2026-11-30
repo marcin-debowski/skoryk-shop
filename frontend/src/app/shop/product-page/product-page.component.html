@@ -1,0 +1,157 @@
+@if (notFound()) {
+  <app-not-found-page />
+} @else if (product(); as product) {
+  <div class="page">
+    <nav aria-label="Ścieżka" class="breadcrumb">
+      <a routerLink="/">Strona główna</a>
+      @if (product.categories[0]; as category) {
+        <span aria-hidden="true">/</span>
+        <a [routerLink]="['/kategoria', category.slug]">{{ category.name }}</a>
+      }
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ product.name }}</span>
+    </nav>
+
+    <div class="top">
+      <section aria-label="Galeria" class="gallery">
+        <div class="gallery__main">
+          @if (mainImage(); as image) {
+            <img [src]="image" [alt]="product.name" />
+          }
+        </div>
+        @if (product.images.length > 1) {
+          <div class="gallery__thumbs">
+            @for (image of product.images; track image.url; let i = $index) {
+              <button
+                type="button"
+                [class.active]="i === selectedImage()"
+                [attr.aria-label]="'Zdjęcie ' + (i + 1)"
+                [attr.aria-pressed]="i === selectedImage()"
+                (click)="selectedImage.set(i)"
+              >
+                <img [src]="image.url" alt="" loading="lazy" />
+              </button>
+            }
+          </div>
+        }
+      </section>
+
+      <section class="summary">
+        <div class="summary__title">
+          <span class="muted small">SKU: {{ product.sku }}</span>
+          <h1>{{ product.name }}</h1>
+        </div>
+        <div class="summary__price">
+          <span class="price">{{ price() }}</span>
+          <span class="muted small">brutto, zawiera {{ product.vatRate }}% VAT</span>
+        </div>
+
+        @if (product.inStock) {
+          <span class="stock stock--in">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>
+            W magazynie – wysyłka w [CZAS WYSYŁKI]
+          </span>
+        } @else {
+          <span class="stock stock--out">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12h8"></path></svg>
+            Brak w magazynie
+          </span>
+        }
+
+        @if (product.shortDescription) {
+          <p class="summary__short">{{ product.shortDescription }}</p>
+        }
+
+        <div class="buy">
+          <div class="quantity" [class.quantity--disabled]="!product.inStock">
+            <button type="button" aria-label="Zmniejsz ilość" (click)="changeQuantity(-1)" [disabled]="!product.inStock || quantity() <= 1">−</button>
+            <label for="qty" class="visually-hidden">Ilość</label>
+            <input id="qty" [value]="quantity()" readonly [disabled]="!product.inStock" />
+            <button type="button" aria-label="Zwiększ ilość" (click)="changeQuantity(1)" [disabled]="!product.inStock || quantity() >= product.stock">+</button>
+          </div>
+          <!-- Koszyk powstanie w etapie 4. -->
+          <button type="button" class="buy__button" disabled [title]="product.inStock ? 'Koszyk będzie dostępny wkrótce' : 'Brak w magazynie'">
+            Dodaj do koszyka
+          </button>
+        </div>
+
+        <div class="delivery">
+          <strong class="muted small">Dostawa Pocztą Polską</strong>
+          <div class="delivery__item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7"></path><circle cx="7" cy="18" r="1.6"></circle><circle cx="17" cy="18" r="1.6"></circle></svg>
+            <div><strong>Kurier Poczty Polskiej</strong><span>[CENA] zł</span></div>
+          </div>
+          <div class="delivery__item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+            <div><strong>Odbiór w punkcie</strong><span>[CENA] zł · placówki, automaty, punkty partnerskie</span></div>
+          </div>
+          <div class="delivery__item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="1.5"></rect><path d="M4 11h16M12 7v13"></path></svg>
+            <div><strong>Paczka pocztowa</strong><span>[CENA] zł</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="details">
+      <div role="tablist" aria-label="Szczegóły produktu" class="details__tabs">
+        @for (item of tabs; track item.id) {
+          <button
+            type="button"
+            role="tab"
+            [id]="tabId(item.id)"
+            [attr.aria-selected]="tab() === item.id"
+            [attr.aria-controls]="tabId(item.id) + '-panel'"
+            [attr.tabindex]="tab() === item.id ? 0 : -1"
+            (click)="tab.set(item.id)"
+            (keydown)="onTabKey($event)"
+          >
+            {{ item.label }}
+          </button>
+        }
+      </div>
+
+      <div role="tabpanel" [id]="tabId(tab()) + '-panel'" [attr.aria-labelledby]="tabId(tab())" class="details__panel">
+        @switch (tab()) {
+          @case ('description') {
+            @if (product.description) {
+              <div class="prose" [innerHTML]="product.description | markdown"></div>
+            } @else {
+              <p class="muted">Ten produkt nie ma jeszcze opisu.</p>
+            }
+          }
+          @case ('gpsr') {
+            <dl class="gpsr">
+              <div><dt>Producent</dt><dd><strong>{{ product.manufacturerName || '—' }}</strong></dd></div>
+              <div><dt>Adres producenta</dt><dd>{{ product.manufacturerAddress || '—' }}</dd></div>
+              <div><dt>Kontakt</dt><dd>{{ product.manufacturerContact || '—' }}</dd></div>
+              @if (product.responsiblePerson) {
+                <div><dt>Osoba odpowiedzialna w UE</dt><dd>{{ product.responsiblePerson }}</dd></div>
+              }
+              @if (product.safetyInfo) {
+                <div><dt>Informacje o bezpieczeństwie</dt><dd class="pre">{{ product.safetyInfo }}</dd></div>
+              }
+            </dl>
+          }
+          @case ('delivery') {
+            <p>Wysyłamy Pocztą Polską w ciągu [CZAS WYSYŁKI]. Masz 14 dni na odstąpienie od umowy bez podania przyczyny.</p>
+            <a routerLink="/zwroty-i-reklamacje" class="accent-link">Zwroty i reklamacje →</a>
+          }
+        }
+      </div>
+    </section>
+
+    @if (related().length > 0) {
+      <section class="related">
+        <h2>Może Ci się spodobać</h2>
+        <div class="related__grid">
+          @for (item of related(); track item.id) {
+            <app-product-card [product]="item" />
+          }
+        </div>
+      </section>
+    }
+  </div>
+} @else {
+  <p class="loading muted">Wczytywanie…</p>
+}

@@ -3,3 +3,6 @@
 !.env.example
 .vs/
 *.user
+
+# Zrzuty i logi z Playwright MCP
+.playwright-mcp/

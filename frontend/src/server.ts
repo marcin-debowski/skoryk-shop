@@ -5,6 +5,8 @@ import {
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
 import express from 'express';
+import { request as httpRequest } from 'node:http';
+import { request as httpsRequest } from 'node:https';
 import { join } from 'node:path';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
@@ -13,16 +15,37 @@ const app = express();
 const angularApp = new AngularNodeAppEngine();
 
 /**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
+ * Adres backendu (ASP.NET Core). Na produkcji ustaw zmienną `API_URL`.
+ * Podczas `ng serve` ten kod nie działa: tam żądania przekazuje `proxy.conf.json`.
  */
+const apiUrl = new URL(process.env['API_URL'] ?? 'http://localhost:5234');
+
+/**
+ * Przekazuje żądanie do backendu bez zmian (także nagłówek Host i ciasteczka),
+ * dzięki czemu przeglądarka i SSR używają tych samych adresów `/api/...`.
+ */
+const proxyToApi: express.RequestHandler = (req, res, next) => {
+  const send = apiUrl.protocol === 'https:' ? httpsRequest : httpRequest;
+  const upstream = send(
+    {
+      protocol: apiUrl.protocol,
+      hostname: apiUrl.hostname,
+      port: apiUrl.port,
+      path: req.originalUrl,
+      method: req.method,
+      headers: { ...req.headers, 'x-forwarded-proto': req.protocol },
+    },
+    (response) => {
+      res.writeHead(response.statusCode ?? 502, response.headers);
+      response.pipe(res);
+    },
+  );
+  upstream.on('error', next);
+  req.pipe(upstream);
+};
+
+app.use(['/api', '/uploads'], proxyToApi);
+app.get(['/sitemap.xml', '/robots.txt'], proxyToApi);
 
 /**
  * Serve static files from /browser

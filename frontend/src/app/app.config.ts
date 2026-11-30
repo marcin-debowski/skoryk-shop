@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withFetch } from '@angular/common/http';
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideClientHydration } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
@@ -10,6 +10,8 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, ...routerFeatures),
     provideClientHydration(),
-    provideHttpClient(),
+    // fetch działa też na serwerze (SSR). Odpowiedzi GET z SSR trafiają do przeglądarki przez
+    // provideClientHydration, więc przeglądarka nie pobiera tych samych danych drugi raz.
+    provideHttpClient(withFetch()),
   ],
 };
