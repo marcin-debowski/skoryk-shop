@@ -83,6 +83,15 @@
         </section>
 
         <section class="card section">
+          <h2>Zdjęcia</h2>
+          @if (product(); as product) {
+            <app-admin-product-images [productId]="product.id" [(images)]="images" />
+          } @else {
+            <p class="muted">Zapisz produkt, aby dodać zdjęcia.</p>
+          }
+        </section>
+
+        <section class="card section">
           <div>
             <h2>Bezpieczeństwo produktu (GPSR)</h2>
             <p class="field__hint">Wyświetlane w zakładce „Informacje o produkcie”. Wymagane dla aktywnego produktu: producent, adres i kontakt.</p>

@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
 using SkorykShop.Api.Data;
 using SkorykShop.Api.Modules.Catalog;
 using SkorykShop.Api.Modules.Identity;
@@ -10,6 +11,8 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
+
+builder.Services.AddSingleton<ImageStorage>();
 
 builder.Services.AddAuthorization(options =>
     options.AddPolicy(AppRoles.Admin, policy => policy.RequireRole(AppRoles.Admin)));
@@ -67,6 +70,14 @@ if (app.Environment.IsProduction())
     app.UseHttpsRedirection();
 }
 
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(app.Services.GetRequiredService<ImageStorage>().RootPath),
+    RequestPath = ImageStorage.RequestPath,
+    // Nazwy plików są losowe i nigdy się nie zmieniają, więc przeglądarka może je trzymać długo.
+    OnPrepareResponse = context => context.Context.Response.Headers.CacheControl = "public, max-age=31536000, immutable",
+});
+
 app.UseAuthentication();
 app.UseAuthorization();
 
@@ -78,6 +89,7 @@ app.MapGet("/api/health", async (AppDbContext db, CancellationToken cancellation
 app.MapAdminAuthEndpoints();
 app.MapAdminCategoryEndpoints();
 app.MapAdminProductEndpoints();
+app.MapAdminImageEndpoints();
 
 await DatabaseInitializer.InitializeAsync(app.Services, app.Environment, app.Configuration);
 

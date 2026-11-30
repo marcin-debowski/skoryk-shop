@@ -88,6 +88,32 @@
   }
 }
 
+.image {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.image__preview {
+  width: 96px;
+  height: 72px;
+  border-radius: var(--radius-control);
+  background: #efece8;
+  object-fit: cover;
+}
+
+.image__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  .is-disabled {
+    opacity: 0.7;
+    pointer-events: none;
+  }
+}
+
 .form__row {
   display: flex;
   flex-wrap: wrap;

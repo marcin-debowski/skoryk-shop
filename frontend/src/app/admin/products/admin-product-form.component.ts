@@ -11,9 +11,11 @@ import {
   AdminProductsService,
   Product,
   PRODUCT_STATUS_LABELS,
+  ProductImage,
   ProductRequest,
   ProductStatus,
 } from './admin-products.service';
+import { AdminProductImagesComponent } from './admin-product-images.component';
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const PRICE_PATTERN = /^\d+([.,]\d{1,2})?$/;
@@ -43,7 +45,7 @@ type Format = 'bold' | 'italic' | 'heading' | 'list' | 'link';
 
 @Component({
   selector: 'app-admin-product-form',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [AdminProductImagesComponent, ReactiveFormsModule, RouterLink],
   templateUrl: './admin-product-form.component.html',
   styleUrl: './admin-product-form.component.scss',
 })
@@ -69,6 +71,7 @@ export class AdminProductFormComponent implements OnInit {
   protected readonly serverErrors = signal<Record<string, string>>({});
   protected readonly categories = signal<Category[]>([]);
   protected readonly selectedCategoryIds = signal<string[]>([]);
+  protected readonly images = signal<ProductImage[]>([]);
 
   protected readonly selectedCategories = computed(() => {
     const byId = new Map(this.categories().map((c) => [c.id, c]));
@@ -269,6 +272,7 @@ export class AdminProductFormComponent implements OnInit {
   private fill(product: Product): void {
     this.product.set(product);
     this.selectedCategoryIds.set(product.categoryIds);
+    this.images.set(product.images);
     this.form.reset({
       name: product.name,
       slug: product.slug,

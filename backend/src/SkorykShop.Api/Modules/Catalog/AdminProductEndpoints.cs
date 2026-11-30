@@ -62,12 +62,16 @@ public static class AdminProductEndpoints
         ProductStatus Status,
         bool IsNew,
         List<Guid> CategoryIds,
+        List<ImageResponse> Images,
         DateTimeOffset CreatedAt,
         DateTimeOffset UpdatedAt);
+
+    public record ImageResponse(Guid Id, string Url);
 
     public record ProductListItem(
         Guid Id,
         string Name,
+        string? ImageUrl,
         string Sku,
         decimal PriceGross,
         int Stock,
@@ -126,6 +130,7 @@ public static class AdminProductEndpoints
                 .Select(p => new ProductListItem(
                     p.Id,
                     p.Name,
+                    p.Images.OrderBy(i => i.SortOrder).Select(i => ImageStorage.RequestPath + "/" + i.FileName).FirstOrDefault(),
                     p.Sku,
                     p.PriceGross,
                     p.Stock,
@@ -186,9 +191,9 @@ public static class AdminProductEndpoints
 
         // Zamówień jeszcze nie ma, więc produkt usuwamy na stałe.
         // Gdy dojdą zamówienia (etap 7), produkt z zamówieniami będzie archiwizowany.
-        group.MapDelete("/{id:guid}", async (Guid id, AppDbContext db) =>
+        group.MapDelete("/{id:guid}", async (Guid id, AppDbContext db, ImageStorage storage) =>
         {
-            var product = await db.Products.FindAsync(id);
+            var product = await db.Products.Include(p => p.Images).FirstOrDefaultAsync(p => p.Id == id);
             if (product is null)
             {
                 return Results.NotFound();
@@ -196,12 +201,16 @@ public static class AdminProductEndpoints
 
             db.Products.Remove(product);
             await db.SaveChangesAsync();
+            foreach (var image in product.Images)
+            {
+                storage.Delete(image.FileName);
+            }
             return Results.NoContent();
         });
     }
 
     private static Task<Product?> FindWithCategoriesAsync(AppDbContext db, Guid id) =>
-        db.Products.Include(p => p.Categories).FirstOrDefaultAsync(p => p.Id == id);
+        db.Products.Include(p => p.Categories).Include(p => p.Images).FirstOrDefaultAsync(p => p.Id == id);
 
     private static async Task ApplyAsync(Product product, ProductRequest request, AppDbContext db, DateTimeOffset now)
     {
@@ -354,6 +363,9 @@ public static class AdminProductEndpoints
         }
     }
 
+    internal static List<ImageResponse> ToImageResponses(IEnumerable<ProductImage> images) =>
+        images.OrderBy(i => i.SortOrder).Select(i => new ImageResponse(i.Id, ImageStorage.UrlFor(i.FileName))).ToList();
+
     private static ProductResponse ToResponse(Product p) =>
         new(
             p.Id,
@@ -379,6 +391,7 @@ public static class AdminProductEndpoints
             p.Status,
             p.IsNew,
             p.Categories.Select(c => c.Id).ToList(),
+            ToImageResponses(p.Images),
             p.CreatedAt,
             p.UpdatedAt);
 }

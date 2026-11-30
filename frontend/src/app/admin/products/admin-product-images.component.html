@@ -1,0 +1,28 @@
+@if (error(); as error) {
+  <div class="alert" role="alert">{{ error }}</div>
+}
+<ul class="grid" [attr.aria-busy]="busy()">
+  @for (image of images(); track image.id; let i = $index, first = $first, last = $last) {
+    <li class="image" [class.image--main]="first">
+      <img [src]="image.url" [alt]="'Zdjęcie ' + (i + 1)" loading="lazy" />
+      @if (first) {
+        <span class="image__label">Główne</span>
+      }
+      <div class="image__actions">
+        <button type="button" (click)="move(i, -1)" [disabled]="first || busy()" [attr.aria-label]="'Przesuń w lewo zdjęcie ' + (i + 1)">←</button>
+        <button type="button" (click)="move(i, 1)" [disabled]="last || busy()" [attr.aria-label]="'Przesuń w prawo zdjęcie ' + (i + 1)">→</button>
+        @if (!first) {
+          <button type="button" (click)="makeMain(i)" [disabled]="busy()" [attr.aria-label]="'Ustaw jako główne zdjęcie ' + (i + 1)">★</button>
+        }
+        <button type="button" class="danger" (click)="remove(image)" [disabled]="busy()" [attr.aria-label]="'Usuń zdjęcie ' + (i + 1)">×</button>
+      </div>
+    </li>
+  }
+  <li>
+    <label class="add" [class.add--busy]="busy()">
+      {{ busy() ? 'Zapisywanie…' : '+ Dodaj zdjęcia' }}
+      <input type="file" accept="image/jpeg,image/png,image/webp" multiple class="visually-hidden" (change)="upload($event)" [disabled]="busy()" />
+    </label>
+  </li>
+</ul>
+<p class="field__hint">JPG, PNG lub WebP, do 10 MB. Pierwsze zdjęcie jest główne.</p>

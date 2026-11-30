@@ -14,6 +14,7 @@ public class Category
     public string? Description { get; set; }
     public string? SeoTitle { get; set; }
     public string? SeoDescription { get; set; }
+    public string? ImageFileName { get; set; }
     public bool IsVisible { get; set; } = true;
     public int SortOrder { get; set; }
     public DateTimeOffset CreatedAt { get; set; }

@@ -63,6 +63,21 @@ td {
   white-space: nowrap;
 }
 
+.product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.thumb {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: #efece8;
+  object-fit: cover;
+}
+
 .product-name,
 .price,
 .stock {

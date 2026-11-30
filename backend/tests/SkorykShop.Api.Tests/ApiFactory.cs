@@ -17,6 +17,9 @@ public class ApiFactory : WebApplicationFactory<Program>
 
     private readonly string _databaseName = Guid.NewGuid().ToString();
 
+    /// <summary>Folder na zdjęcia wgrane w testach, usuwany po testach.</summary>
+    public string UploadsPath { get; } = Path.Combine(Path.GetTempPath(), "skoryk-tests", Guid.NewGuid().ToString("N"));
+
     public async Task<HttpClient> CreateAdminClientAsync()
     {
         var client = CreateClient();
@@ -27,11 +30,22 @@ public class ApiFactory : WebApplicationFactory<Program>
         return client;
     }
 
+    public override async ValueTask DisposeAsync()
+    {
+        await base.DisposeAsync();
+        if (Directory.Exists(UploadsPath))
+        {
+            Directory.Delete(UploadsPath, recursive: true);
+        }
+        GC.SuppressFinalize(this);
+    }
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Testing");
         builder.UseSetting("Admin:Email", AdminEmail);
         builder.UseSetting("Admin:Password", AdminPassword);
+        builder.UseSetting("Uploads:Path", UploadsPath);
         builder.ConfigureTestServices(services =>
         {
             services.RemoveAll<DbContextOptions<AppDbContext>>();

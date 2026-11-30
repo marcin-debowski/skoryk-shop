@@ -134,6 +134,7 @@ function product(): Product {
     status: 'Draft',
     isNew: false,
     categoryIds: ['c1'],
+    images: [],
     createdAt: '',
     updatedAt: '',
   };

@@ -11,6 +11,7 @@ export interface Category {
   seoDescription: string | null;
   isVisible: boolean;
   sortOrder: number;
+  imageUrl: string | null;
 }
 
 export interface CategoryRequest {
@@ -45,6 +46,16 @@ export class AdminCategoriesService {
 
   delete(id: string): Observable<void> {
     return this.http.delete<void>(`${this.url}/${id}`);
+  }
+
+  uploadImage(id: string, file: File): Observable<Category> {
+    const body = new FormData();
+    body.append('file', file);
+    return this.http.post<Category>(`${this.url}/${id}/image`, body);
+  }
+
+  deleteImage(id: string): Observable<Category> {
+    return this.http.delete<Category>(`${this.url}/${id}/image`);
   }
 
   reorder(categoryIds: string[]): Observable<void> {

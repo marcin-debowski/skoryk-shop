@@ -2,6 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Observable } from 'rxjs';
 
 import { slugify } from '../../shared/slugify';
 import { AdminCategoriesService, Category } from './admin-categories.service';
@@ -37,6 +38,8 @@ export class AdminCategoriesComponent {
   protected readonly confirmingDelete = signal(false);
   protected readonly formError = signal<string | null>(null);
   protected readonly serverErrors = signal<Partial<Record<TextField, string>>>({});
+  protected readonly imageBusy = signal(false);
+  protected readonly imageError = signal<string | null>(null);
 
   protected readonly form = inject(NonNullableFormBuilder).group({
     name: ['', [Validators.required, Validators.maxLength(100)]],
@@ -164,6 +167,24 @@ export class AdminCategoriesComponent {
     });
   }
 
+  protected uploadImage(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    const editing = this.editing();
+    if (!file || editing === null || editing === 'new') {
+      return;
+    }
+    this.changeImage(this.categoriesService.uploadImage(editing.id, file));
+  }
+
+  protected removeImage(): void {
+    const editing = this.editing();
+    if (editing !== null && editing !== 'new') {
+      this.changeImage(this.categoriesService.deleteImage(editing.id));
+    }
+  }
+
   protected move(index: number, offset: -1 | 1): void {
     const list = [...this.categories()];
     const target = index + offset;
@@ -202,6 +223,23 @@ export class AdminCategoriesComponent {
       return 'Adres może zawierać tylko małe litery a-z, cyfry i pojedyncze myślniki.';
     }
     return null;
+  }
+
+  /** Po zmianie zdjęcia podmienia kategorię na liście i w formularzu, bez ruszania wpisanych pól. */
+  private changeImage(request: Observable<Category>): void {
+    this.imageBusy.set(true);
+    this.imageError.set(null);
+    request.subscribe({
+      next: (category) => {
+        this.imageBusy.set(false);
+        this.categories.update((list) => list.map((c) => (c.id === category.id ? category : c)));
+        this.editing.set(category);
+      },
+      error: (error: HttpErrorResponse) => {
+        this.imageBusy.set(false);
+        this.imageError.set(error.error?.errors?.files?.[0] ?? 'Nie udało się zapisać zdjęcia.');
+      },
+    });
   }
 
   private open(target: Category | 'new'): void {

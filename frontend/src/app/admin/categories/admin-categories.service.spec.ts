@@ -17,6 +17,7 @@ describe('AdminCategoriesService', () => {
     seoDescription: null,
     isVisible: true,
     sortOrder: 0,
+    imageUrl: null,
   };
   const request: CategoryRequest = {
     name: 'Kubki',

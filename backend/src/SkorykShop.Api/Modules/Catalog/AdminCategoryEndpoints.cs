@@ -23,7 +23,8 @@ public static class AdminCategoryEndpoints
         string? SeoTitle,
         string? SeoDescription,
         bool IsVisible,
-        int SortOrder);
+        int SortOrder,
+        string? ImageUrl);
 
     public record ReorderRequest(List<Guid> CategoryIds);
 
@@ -88,7 +89,7 @@ public static class AdminCategoryEndpoints
             return Results.Ok(ToResponse(category));
         });
 
-        group.MapDelete("/{id:guid}", async (Guid id, AppDbContext db) =>
+        group.MapDelete("/{id:guid}", async (Guid id, AppDbContext db, ImageStorage storage) =>
         {
             var category = await db.Categories.FindAsync(id);
             if (category is null)
@@ -107,6 +108,7 @@ public static class AdminCategoryEndpoints
 
             db.Categories.Remove(category);
             await db.SaveChangesAsync();
+            storage.Delete(category.ImageFileName);
             return Results.NoContent();
         });
 
@@ -182,6 +184,7 @@ public static class AdminCategoryEndpoints
         return errors;
     }
 
-    private static CategoryResponse ToResponse(Category c) =>
-        new(c.Id, c.Name, c.Slug, c.Description, c.SeoTitle, c.SeoDescription, c.IsVisible, c.SortOrder);
+    internal static CategoryResponse ToResponse(Category c) =>
+        new(c.Id, c.Name, c.Slug, c.Description, c.SeoTitle, c.SeoDescription, c.IsVisible, c.SortOrder,
+            c.ImageFileName is null ? null : ImageStorage.UrlFor(c.ImageFileName));
 }

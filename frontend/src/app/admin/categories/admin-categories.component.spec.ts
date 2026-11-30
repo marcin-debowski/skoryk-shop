@@ -142,5 +142,5 @@ describe('AdminCategoriesComponent', () => {
 });
 
 function category(id: string, name: string, slug: string, isVisible: boolean): Category {
-  return { id, name, slug, description: null, seoTitle: null, seoDescription: null, isVisible, sortOrder: 0 };
+  return { id, name, slug, description: null, seoTitle: null, seoDescription: null, isVisible, sortOrder: 0, imageUrl: null };
 }

@@ -11,9 +11,15 @@ export const PRODUCT_STATUS_LABELS: Record<ProductStatus, string> = {
   Archived: 'Ukryty',
 };
 
+export interface ProductImage {
+  id: string;
+  url: string;
+}
+
 export interface ProductListItem {
   id: string;
   name: string;
+  imageUrl: string | null;
   sku: string;
   priceGross: number;
   stock: number;
@@ -65,6 +71,7 @@ export interface ProductRequest {
 
 export interface Product extends ProductRequest {
   id: string;
+  images: ProductImage[];
   createdAt: string;
   updatedAt: string;
 }
@@ -98,5 +105,20 @@ export class AdminProductsService {
 
   delete(id: string): Observable<void> {
     return this.http.delete<void>(`${this.url}/${id}`);
+  }
+
+  /** Wysyła jedno zdjęcie i zwraca aktualną listę zdjęć produktu. */
+  uploadImage(productId: string, file: File): Observable<ProductImage[]> {
+    const body = new FormData();
+    body.append('files', file);
+    return this.http.post<ProductImage[]>(`${this.url}/${productId}/images`, body);
+  }
+
+  deleteImage(productId: string, imageId: string): Observable<ProductImage[]> {
+    return this.http.delete<ProductImage[]>(`${this.url}/${productId}/images/${imageId}`);
+  }
+
+  reorderImages(productId: string, imageIds: string[]): Observable<ProductImage[]> {
+    return this.http.put<ProductImage[]>(`${this.url}/${productId}/images/order`, { imageIds });
   }
 }

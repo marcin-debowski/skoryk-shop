@@ -89,6 +89,36 @@
           }
         </label>
 
+        @if (editing(); as category) {
+          @if (category !== 'new') {
+            <div class="field">
+              <span>Zdjęcie kategorii</span>
+              <div class="image">
+                @if (category.imageUrl) {
+                  <img [src]="category.imageUrl" alt="" class="image__preview" />
+                } @else {
+                  <span class="image__preview" aria-hidden="true"></span>
+                }
+                <div class="image__actions">
+                  <label class="button button--secondary button--small" [class.is-disabled]="imageBusy()">
+                    {{ category.imageUrl ? 'Zmień zdjęcie' : 'Dodaj zdjęcie' }}
+                    <input type="file" accept="image/jpeg,image/png,image/webp" class="visually-hidden" (change)="uploadImage($event)" [disabled]="imageBusy()" />
+                  </label>
+                  @if (category.imageUrl) {
+                    <button type="button" class="button button--danger button--small" (click)="removeImage()" [disabled]="imageBusy()">
+                      Usuń zdjęcie
+                    </button>
+                  }
+                </div>
+              </div>
+              <span class="field__hint">Widoczne na stronie głównej. JPG, PNG lub WebP, do 10 MB.</span>
+              @if (imageError(); as error) {
+                <span class="field__error">{{ error }}</span>
+              }
+            </div>
+          }
+        }
+
         <fieldset class="form__group">
           <legend>SEO</legend>
           <label class="field">

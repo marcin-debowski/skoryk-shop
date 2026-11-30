@@ -56,7 +56,14 @@
       @for (product of result()?.items; track product.id) {
         <tr>
           <td>
-            <a [routerLink]="['/admin/produkty', product.id]" class="product-name">{{ product.name }}</a>
+            <div class="product">
+              @if (product.imageUrl) {
+                <img [src]="product.imageUrl" alt="" class="thumb" loading="lazy" />
+              } @else {
+                <span class="thumb" aria-hidden="true"></span>
+              }
+              <a [routerLink]="['/admin/produkty', product.id]" class="product-name">{{ product.name }}</a>
+            </div>
           </td>
           <td class="sku">{{ product.sku }}</td>
           <td>

@@ -67,7 +67,7 @@ describe('AdminProductsComponent', () => {
 });
 
 function item(id: string, name: string, stock: number): ProductListItem {
-  return { id, name, sku: `SKU-${id}`, priceGross: 49, stock, status: 'Active', categories: [], updatedAt: '' };
+  return { id, name, imageUrl: null, sku: `SKU-${id}`, priceGross: 49, stock, status: 'Active', categories: [], updatedAt: '' };
 }
 
 function result(items: ProductListItem[], totalCount: number): ProductPage {

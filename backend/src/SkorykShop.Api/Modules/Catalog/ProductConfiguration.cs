@@ -27,6 +27,11 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
         builder.HasIndex(p => p.Sku).IsUnique();
         builder.HasIndex(p => p.Status);
 
+        builder.HasMany(p => p.Images)
+            .WithOne()
+            .HasForeignKey(i => i.ProductId)
+            .OnDelete(DeleteBehavior.Cascade);
+
         // Tabela łącząca produkty z kategoriami. Usunięcie produktu usuwa jego powiązania,
         // a kategorii z produktami baza nie pozwoli usunąć (Restrict).
         builder.HasMany(p => p.Categories)

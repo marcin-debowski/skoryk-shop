@@ -63,9 +63,9 @@ public class Product
     /// <summary>Pokazuj w sekcji „Nowości” i z plakietką „Nowość”.</summary>
     public bool IsNew { get; set; }
 
-    /// <summary>Pokazuj w sekcji 
     public DateTimeOffset CreatedAt { get; set; }
     public DateTimeOffset UpdatedAt { get; set; }
 
     public List<Category> Categories { get; set; } = [];
+    public List<ProductImage> Images { get; set; } = [];
 }

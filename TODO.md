@@ -29,9 +29,10 @@ Zakres v1 i zasady są w `CLAUDE.md`, a widoki w `design/README.md`.
 - [x] Frontend: lista produktów i formularz (GPSR, SEO, cena, stan, wymiary)
 
 ### 2.3 Zdjęcia
-- [ ] Upload na dysk, kolejność, zdjęcie główne
-- [ ] Zdjęcie kategorii
-- [ ] Frontend: dodawanie i porządkowanie zdjęć
+- [x] Upload na dysk, kolejność, zdjęcie główne
+- [x] Zdjęcie kategorii
+- [x] Frontend: dodawanie i porządkowanie zdjęć
+- [ ] Zmniejszanie zdjęć i miniatury (teraz zapisujemy oryginał)
 
 ### 2.4 Akcje masowe
 - [ ] Zmiana statusu, przypisanie kategorii, usuwanie

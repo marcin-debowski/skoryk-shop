@@ -1,4 +1,8 @@
 {
+  "/uploads": {
+    "target": "http://localhost:5234",
+    "secure": false
+  },
   "/api": {
     "target": "http://localhost:5234",
     "secure": false

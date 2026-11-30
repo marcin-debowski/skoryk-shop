@@ -480,3 +480,6 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Zdjęcia wgrane w panelu (ImageStorage)
+src/SkorykShop.Api/uploads/
