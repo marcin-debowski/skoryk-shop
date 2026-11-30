@@ -25,7 +25,7 @@ Zakres v1 i zasady są w `CLAUDE.md`, a widoki w `design/README.md`.
 - [x] Encja `Product`, relacja wiele-do-wielu z kategoriami, migracja
 - [x] Blokada usunięcia kategorii z przypisanymi produktami
 - [x] Endpointy: lista z wyszukiwaniem, filtrami i paginacją, CRUD
-- [ ] Testy endpointów
+- [x] Testy endpointów
 - [ ] Frontend: lista produktów i formularz (GPSR, SEO, cena, stan, wymiary)
 
 ### 2.3 Zdjęcia
