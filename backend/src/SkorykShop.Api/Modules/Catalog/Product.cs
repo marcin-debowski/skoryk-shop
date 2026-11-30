@@ -1,5 +1,8 @@
+using System.Text.Json.Serialization;
+
 namespace SkorykShop.Api.Modules.Catalog;
 
+[JsonConverter(typeof(JsonStringEnumConverter<ProductStatus>))]
 public enum ProductStatus
 {
     Draft,

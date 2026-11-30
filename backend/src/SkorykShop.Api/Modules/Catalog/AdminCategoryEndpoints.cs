@@ -1,11 +1,11 @@
-using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
 using SkorykShop.Api.Data;
 using SkorykShop.Api.Modules.Identity;
+using static SkorykShop.Api.Modules.Catalog.CatalogText;
 
 namespace SkorykShop.Api.Modules.Catalog;
 
-public static partial class AdminCategoryEndpoints
+public static class AdminCategoryEndpoints
 {
     public record CategoryRequest(
         string Name,
@@ -166,7 +166,7 @@ public static partial class AdminCategoryEndpoints
         {
             errors["slug"] = ["Podaj adres (slug)."];
         }
-        else if (slug.Length > Category.SlugMaxLength || !SlugPattern().IsMatch(slug))
+        else if (slug.Length > Category.SlugMaxLength || !IsSlug(slug))
         {
             errors["slug"] = ["Adres może zawierać tylko małe litery a-z, cyfry i pojedyncze myślniki."];
         }
@@ -182,20 +182,6 @@ public static partial class AdminCategoryEndpoints
         return errors;
     }
 
-    private static void AddLengthError(Dictionary<string, string[]> errors, string field, string? value, int maxLength)
-    {
-        if (value?.Trim().Length > maxLength)
-        {
-            errors[field] = [$"Pole może mieć najwyżej {maxLength} znaków."];
-        }
-    }
-
-    private static string? EmptyToNull(string? value) =>
-        string.IsNullOrWhiteSpace(value) ? null : value.Trim();
-
     private static CategoryResponse ToResponse(Category c) =>
         new(c.Id, c.Name, c.Slug, c.Description, c.SeoTitle, c.SeoDescription, c.IsVisible, c.SortOrder);
-
-    [GeneratedRegex("^[a-z0-9]+(?:-[a-z0-9]+)*$")]
-    private static partial Regex SlugPattern();
 }

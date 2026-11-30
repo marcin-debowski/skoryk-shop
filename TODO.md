@@ -23,9 +23,8 @@ Zakres v1 i zasady są w `CLAUDE.md`, a widoki w `design/README.md`.
 
 ### 2.2 Produkty
 - [x] Encja `Product`, relacja wiele-do-wielu z kategoriami, migracja
-- [ ] Blokada usunięcia kategorii z przypisanymi produktami
-- [ ] Usuwanie produktu z zamówieniami jako archiwizacja
-- [ ] Endpointy: lista z wyszukiwaniem, filtrami i paginacją, CRUD
+- [x] Blokada usunięcia kategorii z przypisanymi produktami
+- [x] Endpointy: lista z wyszukiwaniem, filtrami i paginacją, CRUD
 - [ ] Testy endpointów
 - [ ] Frontend: lista produktów i formularz (GPSR, SEO, cena, stan, wymiary)
 
@@ -72,6 +71,7 @@ Zakres v1 i zasady są w `CLAUDE.md`, a widoki w `design/README.md`.
 ## Etap 7: obsługa zamówień
 - [ ] Lista zamówień z filtrami
 - [ ] Szczegóły zamówienia: statusy, historia, notatki
+- [ ] Usuwanie produktu z zamówieniami jako archiwizacja (przeniesione z 2.2)
 - [ ] E-maile do klienta
 - [ ] Dashboard
 

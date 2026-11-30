@@ -77,6 +77,7 @@ app.MapGet("/api/health", async (AppDbContext db, CancellationToken cancellation
 
 app.MapAdminAuthEndpoints();
 app.MapAdminCategoryEndpoints();
+app.MapAdminProductEndpoints();
 
 await DatabaseInitializer.InitializeAsync(app.Services, app.Environment, app.Configuration);
 
