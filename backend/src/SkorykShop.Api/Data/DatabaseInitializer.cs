@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using SkorykShop.Api.Modules.Identity;
+using SkorykShop.Api.Modules.Pages;
 
 namespace SkorykShop.Api.Data;
 
@@ -16,6 +17,8 @@ public static class DatabaseInitializer
         {
             await provider.GetRequiredService<AppDbContext>().Database.MigrateAsync();
         }
+
+        await SeedPagesAsync(provider.GetRequiredService<AppDbContext>());
 
         var email = configuration["Admin:Email"];
         var password = configuration["Admin:Password"];
@@ -42,6 +45,22 @@ public static class DatabaseInitializer
         {
             EnsureSucceeded(await users.AddToRoleAsync(admin, AppRoles.Admin));
         }
+    }
+
+    /// <summary>Dodaje brakujące strony informacyjne. Istniejących nie zmienia.</summary>
+    private static async Task SeedPagesAsync(AppDbContext db)
+    {
+        var existing = await db.Pages.Select(p => p.Slug).ToListAsync();
+        var order = 0;
+        foreach (var (slug, title, content) in DefaultPages.All)
+        {
+            order++;
+            if (!existing.Contains(slug))
+            {
+                db.Pages.Add(new Page { Slug = slug, Title = title, Content = content, SortOrder = order, UpdatedAt = DateTimeOffset.UtcNow });
+            }
+        }
+        await db.SaveChangesAsync();
     }
 
     private static void EnsureSucceeded(IdentityResult result)

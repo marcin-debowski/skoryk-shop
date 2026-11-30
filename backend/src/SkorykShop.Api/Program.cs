@@ -4,6 +4,8 @@ using Microsoft.Extensions.FileProviders;
 using SkorykShop.Api.Data;
 using SkorykShop.Api.Modules.Catalog;
 using SkorykShop.Api.Modules.Identity;
+using SkorykShop.Api.Modules.Pages;
+using SkorykShop.Api.Modules.Seo;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -91,6 +93,9 @@ app.MapAdminCategoryEndpoints();
 app.MapAdminProductEndpoints();
 app.MapAdminImageEndpoints();
 app.MapAdminProductBulkEndpoints();
+app.MapShopCatalogEndpoints();
+app.MapPageEndpoints();
+app.MapSeoEndpoints();
 
 await DatabaseInitializer.InitializeAsync(app.Services, app.Environment, app.Configuration);
 
