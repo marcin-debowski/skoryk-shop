@@ -1,0 +1,100 @@
+<header class="page-header">
+  <h1>Produkty</h1>
+  <a routerLink="/admin/produkty/nowy" class="button button--primary">+ Dodaj produkt</a>
+</header>
+
+<div class="filters card">
+  <label class="filters__search">
+    <span class="visually-hidden">Szukaj produktu</span>
+    <input type="search" placeholder="Nazwa lub SKU…" [formControl]="search" />
+  </label>
+  <label>
+    <span class="visually-hidden">Kategoria</span>
+    <select (change)="setFilter({ categoryId: selectValue($event) })">
+      <option value="">Wszystkie kategorie</option>
+      @for (category of categories(); track category.id) {
+        <option [value]="category.id">{{ category.name }}</option>
+      }
+    </select>
+  </label>
+  <label>
+    <span class="visually-hidden">Status</span>
+    <select (change)="filterStatus($event)">
+      <option value="">Każdy status</option>
+      @for (status of statuses; track status) {
+        <option [value]="status">{{ statusLabels[status] }}</option>
+      }
+    </select>
+  </label>
+  <label>
+    <span class="visually-hidden">Stan</span>
+    <select (change)="filterStock($event)">
+      <option value="">Każdy stan</option>
+      <option value="low">Niski stan</option>
+      <option value="out">Brak</option>
+    </select>
+  </label>
+</div>
+
+@if (error(); as error) {
+  <div class="alert" role="alert">{{ error }}</div>
+}
+
+<section class="table-card" aria-label="Lista produktów" [attr.aria-busy]="loading()">
+  <table>
+    <thead>
+      <tr>
+        <th>Produkt</th>
+        <th>SKU</th>
+        <th>Kategorie</th>
+        <th class="number">Cena</th>
+        <th class="number">Stan</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (product of result()?.items; track product.id) {
+        <tr>
+          <td>
+            <a [routerLink]="['/admin/produkty', product.id]" class="product-name">{{ product.name }}</a>
+          </td>
+          <td class="sku">{{ product.sku }}</td>
+          <td>
+            @if (product.categories.length > 0) {
+              <span [title]="product.categories.join(', ')">
+                {{ product.categories[0] }}
+                @if (product.categories.length > 1) {
+                  <span class="badge">+{{ product.categories.length - 1 }}</span>
+                }
+              </span>
+            } @else {
+              <span class="muted">—</span>
+            }
+          </td>
+          <td class="number price">{{ formatPrice(product.priceGross) }}</td>
+          <td class="number stock" [class]="'stock--' + stockLevel(product.stock)">{{ product.stock }} szt.</td>
+          <td>
+            <span class="status" [class]="'status--' + product.status">{{ statusLabels[product.status] }}</span>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6" class="muted empty">
+            {{ loading() ? 'Wczytywanie…' : 'Brak produktów spełniających kryteria.' }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  <footer class="pager">
+    <span>{{ rangeLabel() }}</span>
+    <div class="pager__buttons">
+      <button type="button" class="button button--secondary button--small" (click)="goToPage(-1)" [disabled]="!hasPrevious()">
+        Poprzednia
+      </button>
+      <button type="button" class="button button--secondary button--small" (click)="goToPage(1)" [disabled]="!hasNext()">
+        Następna
+      </button>
+    </div>
+  </footer>
+</section>

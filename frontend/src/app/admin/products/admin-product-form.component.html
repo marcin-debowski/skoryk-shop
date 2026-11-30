@@ -1,0 +1,260 @@
+<a routerLink="/admin/produkty" class="back">← Produkty</a>
+
+@if (notFound()) {
+  <div class="alert" role="alert">Nie znaleziono produktu. Mógł zostać usunięty.</div>
+} @else if (loading()) {
+  <p class="muted">Wczytywanie…</p>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <header class="page-header">
+      <h1>{{ product()?.name || 'Nowy produkt' }}</h1>
+      <div class="actions">
+        @if (product(); as product) {
+          <a [href]="'/produkt/' + product.slug" target="_blank" rel="noopener" class="button button--secondary">
+            Podgląd ↗
+          </a>
+        }
+        <button type="submit" class="button button--primary" [disabled]="saving()">
+          {{ product() ? 'Zapisz' : 'Dodaj produkt' }}
+        </button>
+      </div>
+    </header>
+
+    @if (formError(); as error) {
+      <div class="alert" role="alert">{{ error }}</div>
+    }
+    @if (saved()) {
+      <p class="notice saved" role="status">Zapisano.</p>
+    }
+
+    <div class="layout">
+      <div class="column column--main">
+        <section class="card section">
+          <h2>Podstawowe informacje</h2>
+          <label class="field">
+            Nazwa produktu
+            <input formControlName="name" />
+            @if (errorFor('name'); as error) {
+              <span class="field__error">{{ error }}</span>
+            }
+          </label>
+          <div class="grid-2">
+            <label class="field">
+              Adres (slug)
+              <input formControlName="slug" class="mono" (input)="markSlugEdited()" />
+              <span class="field__hint">/produkt/{{ form.controls.slug.value || '…' }}</span>
+              @if (errorFor('slug'); as error) {
+                <span class="field__error">{{ error }}</span>
+              }
+            </label>
+            <label class="field">
+              SKU
+              <input formControlName="sku" class="mono" />
+              @if (errorFor('sku'); as error) {
+                <span class="field__error">{{ error }}</span>
+              }
+            </label>
+          </div>
+          <label class="field">
+            Krótki opis
+            <span class="field__hint">Widoczny obok ceny na karcie produktu</span>
+            <textarea formControlName="shortDescription" rows="2"></textarea>
+            @if (errorFor('shortDescription'); as error) {
+              <span class="field__error">{{ error }}</span>
+            }
+          </label>
+          <div class="field">
+            <label for="description">Opis</label>
+            <div class="editor">
+              <div class="editor__toolbar" role="toolbar" aria-label="Formatowanie opisu">
+                <button type="button" (click)="format('bold')" title="Pogrubienie"><strong>B</strong></button>
+                <button type="button" (click)="format('italic')" title="Kursywa"><em>I</em></button>
+                <button type="button" (click)="format('heading')" title="Nagłówek">H2</button>
+                <button type="button" (click)="format('list')" title="Lista">• Lista</button>
+                <button type="button" (click)="format('link')" title="Link">Link</button>
+              </div>
+              <textarea id="description" #descriptionArea formControlName="description" rows="8"></textarea>
+            </div>
+            <span class="field__hint">Formatowanie Markdown: **pogrubienie**, _kursywa_, ## nagłówek, - lista</span>
+            @if (errorFor('description'); as error) {
+              <span class="field__error">{{ error }}</span>
+            }
+          </div>
+        </section>
+
+        <section class="card section">
+          <div>
+            <h2>Bezpieczeństwo produktu (GPSR)</h2>
+            <p class="field__hint">Wyświetlane w zakładce „Informacje o produkcie”. Wymagane dla aktywnego produktu: producent, adres i kontakt.</p>
+          </div>
+          <label class="field">
+            Producent
+            <input formControlName="manufacturerName" />
+            @if (errorFor('manufacturerName'); as error) {
+              <span class="field__error">{{ error }}</span>
+            }
+          </label>
+          <label class="field">
+            Adres producenta
+            <textarea formControlName="manufacturerAddress" rows="2"></textarea>
+            @if (errorFor('manufacturerAddress'); as error) {
+              <span class="field__error">{{ error }}</span>
+            }
+          </label>
+          <label class="field">
+            Kontakt elektroniczny (e-mail lub strona www)
+            <input formControlName="manufacturerContact" />
+            @if (errorFor('manufacturerContact'); as error) {
+              <span class="field__error">{{ error }}</span>
+            }
+          </label>
+          <label class="field">
+            Osoba odpowiedzialna w UE
+            <span class="field__hint">Tylko gdy producent jest spoza UE: nazwa, adres i kontakt</span>
+            <textarea formControlName="responsiblePerson" rows="2"></textarea>
+            @if (errorFor('responsiblePerson'); as error) {
+              <span class="field__error">{{ error }}</span>
+            }
+          </label>
+          <label class="field">
+            Informacje o bezpieczeństwie
+            <textarea formControlName="safetyInfo" rows="3" placeholder="Ostrzeżenia, instrukcje bezpiecznego użytkowania, oznaczenia"></textarea>
+            @if (errorFor('safetyInfo'); as error) {
+              <span class="field__error">{{ error }}</span>
+            }
+          </label>
+        </section>
+
+        <details class="card section seo">
+          <summary>SEO (meta title, meta description)</summary>
+          <label class="field">
+            Meta title
+            <input formControlName="seoTitle" />
+            <span class="field__hint">{{ form.controls.seoTitle.value.length }}/70. Puste: nazwa produktu</span>
+            @if (errorFor('seoTitle'); as error) {
+              <span class="field__error">{{ error }}</span>
+            }
+          </label>
+          <label class="field">
+            Meta description
+            <textarea formControlName="seoDescription" rows="2"></textarea>
+            <span class="field__hint">{{ form.controls.seoDescription.value.length }}/160. Puste: krótki opis</span>
+            @if (errorFor('seoDescription'); as error) {
+              <span class="field__error">{{ error }}</span>
+            }
+          </label>
+        </details>
+      </div>
+
+      <div class="column column--side">
+        <section class="card section">
+          <h2>Publikacja</h2>
+          <label class="field">
+            Status
+            <select formControlName="status">
+              @for (status of statuses; track status) {
+                <option [value]="status">{{ statusLabels[status] }}</option>
+              }
+            </select>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" formControlName="isNew" />
+            Pokaż w „Nowościach”
+          </label>
+        </section>
+
+        <section class="card section">
+          <div>
+            <h2>Kategorie</h2>
+            <p class="field__hint">Produkt może należeć do kilku kategorii</p>
+          </div>
+          <div class="chips">
+            @for (category of selectedCategories(); track category.id) {
+              <span class="chip">
+                {{ category.name }}
+                <button type="button" (click)="removeCategory(category.id)" [attr.aria-label]="'Usuń kategorię ' + category.name">×</button>
+              </span>
+            }
+            <label class="chips__add">
+              <span class="visually-hidden">Dodaj kategorię</span>
+              <select (change)="addCategory($event)">
+                <option value="">Dodaj kategorię…</option>
+                @for (category of availableCategories(); track category.id) {
+                  <option [value]="category.id">{{ category.name }}</option>
+                }
+              </select>
+            </label>
+          </div>
+          @if (errorFor('categoryIds'); as error) {
+            <span class="field__error">{{ error }}</span>
+          }
+        </section>
+
+        <section class="card section">
+          <h2>Cena i magazyn</h2>
+          <div class="grid-2">
+            <label class="field">
+              Cena brutto (zł)
+              <input formControlName="price" inputmode="decimal" />
+              @if (errorFor('price'); as error) {
+                <span class="field__error">{{ error }}</span>
+              }
+            </label>
+            <label class="field">
+              VAT
+              <select formControlName="vatRate">
+                @for (rate of vatRates; track rate) {
+                  <option [ngValue]="rate">{{ rate }}%</option>
+                }
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            Stan (szt.)
+            <input formControlName="stock" inputmode="numeric" />
+            @if (errorFor('stock'); as error) {
+              <span class="field__error">{{ error }}</span>
+            }
+          </label>
+        </section>
+
+        <section class="card section">
+          <h2>Wysyłka</h2>
+          <label class="field">
+            Waga (kg)
+            <input formControlName="weightKg" inputmode="decimal" />
+            @if (errorFor('weightKg'); as error) {
+              <span class="field__error">{{ error }}</span>
+            }
+          </label>
+          <div class="grid-3">
+            <label class="field">
+              Dł. (cm)
+              <input formControlName="lengthCm" inputmode="decimal" />
+            </label>
+            <label class="field">
+              Szer. (cm)
+              <input formControlName="widthCm" inputmode="decimal" />
+            </label>
+            <label class="field">
+              Wys. (cm)
+              <input formControlName="heightCm" inputmode="decimal" />
+            </label>
+          </div>
+          @for (field of ['lengthCm', 'widthCm', 'heightCm']; track field) {
+            @if (errorFor(field); as error) {
+              <span class="field__error">{{ error }}</span>
+            }
+          }
+          <span class="field__hint">Potrzebne do gabarytu przesyłki Poczty Polskiej</span>
+        </section>
+
+        @if (product()) {
+          <button type="button" class="button button--danger" (click)="remove()" [disabled]="saving()">
+            {{ confirmingDelete() ? 'Kliknij ponownie, aby usunąć' : 'Usuń produkt' }}
+          </button>
+        }
+      </div>
+    </div>
+  </form>
+}

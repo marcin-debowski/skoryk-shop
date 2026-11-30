@@ -189,6 +189,23 @@ public class AdminProductTests(ApiFactory factory) : IClassFixture<ApiFactory>
         Assert.Equal(2, page.PageSize);
     }
 
+    [Theory]
+    [InlineData("low", "niski")]
+    [InlineData("out", "brak")]
+    public async Task GetList_FiltersByStock(string stock, string expected)
+    {
+        var client = await factory.CreateAdminClientAsync();
+        var marker = Guid.NewGuid().ToString("N")[..8];
+        await CreateAsync(client, NewRequest() with { Name = $"Kubek {marker} brak", Stock = 0 });
+        await CreateAsync(client, NewRequest() with { Name = $"Kubek {marker} niski", Stock = 3 });
+        await CreateAsync(client, NewRequest() with { Name = $"Kubek {marker} duzo", Stock = 50 });
+
+        var page = await client.GetFromJsonAsync<ProductPage>($"{Url}?search={marker}&stock={stock}");
+
+        var item = Assert.Single(page!.Items);
+        Assert.EndsWith(expected, item.Name);
+    }
+
     private static ProductRequest NewRequest()
     {
         var suffix = Guid.NewGuid().ToString("N")[..8];
@@ -213,6 +230,7 @@ public class AdminProductTests(ApiFactory factory) : IClassFixture<ApiFactory>
             SeoTitle: null,
             SeoDescription: null,
             Status: ProductStatus.Draft,
+            IsNew: false,
             CategoryIds: []);
     }
 

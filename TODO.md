@@ -26,7 +26,7 @@ Zakres v1 i zasady są w `CLAUDE.md`, a widoki w `design/README.md`.
 - [x] Blokada usunięcia kategorii z przypisanymi produktami
 - [x] Endpointy: lista z wyszukiwaniem, filtrami i paginacją, CRUD
 - [x] Testy endpointów
-- [ ] Frontend: lista produktów i formularz (GPSR, SEO, cena, stan, wymiary)
+- [x] Frontend: lista produktów i formularz (GPSR, SEO, cena, stan, wymiary)
 
 ### 2.3 Zdjęcia
 - [ ] Upload na dysk, kolejność, zdjęcie główne

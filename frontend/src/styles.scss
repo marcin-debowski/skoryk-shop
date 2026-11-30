@@ -51,3 +51,180 @@ a:hover {
   position: absolute;
   left: -9999px;
 }
+
+// Wspólne elementy formularzy i przycisków (panel i sklep).
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+
+  h1 {
+    margin: 0 0 4px;
+    font-family: var(--font-heading);
+    font-size: 30px;
+  }
+
+  p {
+    margin: 0;
+    color: var(--color-muted);
+  }
+}
+
+.card {
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+
+  h2 {
+    margin: 0;
+    font-size: 17px;
+  }
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 500;
+
+  input,
+  textarea,
+  select {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 10px 14px;
+    border: 1px solid var(--color-input-border);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    font: inherit;
+    font-weight: 400;
+  }
+
+  input,
+  select {
+    height: var(--tap-size);
+  }
+
+  textarea {
+    resize: vertical;
+  }
+}
+
+.field__hint {
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.field__error {
+  color: var(--color-danger);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  font-weight: 500;
+
+  input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--color-accent);
+  }
+}
+
+.alert {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-control);
+  background: var(--color-danger-soft);
+  color: var(--color-danger-ink);
+}
+
+.notice {
+  margin: 0;
+  color: var(--color-success);
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border);
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--tap-size);
+  padding: 0 18px;
+  border-radius: var(--radius-control);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: default;
+  }
+}
+
+.button--primary,
+.button--primary:hover {
+  border: 0;
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.button--dark,
+.button--dark:hover {
+  border: 0;
+  background: var(--color-ink);
+  color: #ffffff;
+}
+
+.button--secondary {
+  border: 1px solid var(--color-input-border);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.button--outline {
+  border: 1px solid var(--color-ink);
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.button--danger {
+  border: 1px solid var(--color-danger);
+  background: var(--color-surface);
+  color: var(--color-danger);
+}
+
+.button--small {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-weight: 500;
+}

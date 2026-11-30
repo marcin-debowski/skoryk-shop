@@ -25,6 +25,9 @@ public class Product
     public const int ResponsiblePersonMaxLength = 500;
     public const int SafetyInfoMaxLength = 5000;
 
+    /// <summary>Poniżej tej liczby sztuk stan jest niski.</summary>
+    public const int LowStockThreshold = 10;
+
     public Guid Id { get; set; }
     public required string Name { get; set; }
     public required string Slug { get; set; }
@@ -56,6 +59,11 @@ public class Product
     public string? SeoDescription { get; set; }
 
     public ProductStatus Status { get; set; } = ProductStatus.Draft;
+
+    /// <summary>Pokazuj w sekcji „Nowości” i z plakietką „Nowość”.</summary>
+    public bool IsNew { get; set; }
+
+    /// <summary>Pokazuj w sekcji 
     public DateTimeOffset CreatedAt { get; set; }
     public DateTimeOffset UpdatedAt { get; set; }
 

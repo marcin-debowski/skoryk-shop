@@ -4,6 +4,8 @@ import { AdminCategoriesComponent } from './categories/admin-categories.componen
 import { AdminLayoutComponent } from './admin-layout/admin-layout.component';
 import { AdminLoginComponent } from './admin-login/admin-login.component';
 import { AdminPlaceholderComponent } from './admin-placeholder/admin-placeholder.component';
+import { AdminProductFormComponent } from './products/admin-product-form.component';
+import { AdminProductsComponent } from './products/admin-products.component';
 import { adminAuthGuard } from './auth/admin-auth.guard';
 
 const section = (path: string, heading: string) => ({
@@ -22,7 +24,9 @@ export const adminRoutes: Routes = [
     children: [
       section('', 'Dashboard'),
       section('zamowienia', 'Zamówienia'),
-      section('produkty', 'Produkty'),
+      { path: 'produkty', component: AdminProductsComponent, title: 'Produkty | Panel SKORYK' },
+      { path: 'produkty/nowy', component: AdminProductFormComponent, title: 'Nowy produkt | Panel SKORYK' },
+      { path: 'produkty/:id', component: AdminProductFormComponent, title: 'Produkt | Panel SKORYK' },
       { path: 'kategorie', component: AdminCategoriesComponent, title: 'Kategorie | Panel SKORYK' },
       section('wysylka', 'Ustawienia wysyłki'),
       section('platnosci', 'Ustawienia płatności'),

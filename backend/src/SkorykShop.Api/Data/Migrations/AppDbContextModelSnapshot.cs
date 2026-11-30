@@ -231,6 +231,9 @@ namespace SkorykShop.Api.Data.Migrations
                     b.Property<int?>("HeightMm")
                         .HasColumnType("integer");
 
+                    b.Property<bool>("IsNew")
+                        .HasColumnType("boolean");
+
                     b.Property<int?>("LengthMm")
                         .HasColumnType("integer");
 

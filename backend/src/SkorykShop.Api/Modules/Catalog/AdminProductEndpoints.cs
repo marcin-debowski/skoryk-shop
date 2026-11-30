@@ -35,6 +35,7 @@ public static class AdminProductEndpoints
         string? SeoTitle,
         string? SeoDescription,
         ProductStatus Status,
+        bool IsNew,
         List<Guid> CategoryIds);
 
     public record ProductResponse(
@@ -59,6 +60,7 @@ public static class AdminProductEndpoints
         string? SeoTitle,
         string? SeoDescription,
         ProductStatus Status,
+        bool IsNew,
         List<Guid> CategoryIds,
         DateTimeOffset CreatedAt,
         DateTimeOffset UpdatedAt);
@@ -84,6 +86,7 @@ public static class AdminProductEndpoints
             string? search,
             ProductStatus? status,
             Guid? categoryId,
+            string? stock,
             int page = 1,
             int pageSize = DefaultPageSize) =>
         {
@@ -103,6 +106,15 @@ public static class AdminProductEndpoints
             if (categoryId is not null)
             {
                 query = query.Where(p => p.Categories.Any(c => c.Id == categoryId));
+            }
+            // stock=low: niski stan (1-9 szt.), stock=out: brak.
+            if (stock == "low")
+            {
+                query = query.Where(p => p.Stock > 0 && p.Stock < Product.LowStockThreshold);
+            }
+            else if (stock == "out")
+            {
+                query = query.Where(p => p.Stock == 0);
             }
 
             var totalCount = await query.CountAsync();
@@ -213,6 +225,7 @@ public static class AdminProductEndpoints
         product.SeoTitle = EmptyToNull(request.SeoTitle);
         product.SeoDescription = EmptyToNull(request.SeoDescription);
         product.Status = request.Status;
+        product.IsNew = request.IsNew;
         product.UpdatedAt = now;
 
         var categoryIds = request.CategoryIds ?? [];
@@ -364,6 +377,7 @@ public static class AdminProductEndpoints
             p.SeoTitle,
             p.SeoDescription,
             p.Status,
+            p.IsNew,
             p.Categories.Select(c => c.Id).ToList(),
             p.CreatedAt,
             p.UpdatedAt);
